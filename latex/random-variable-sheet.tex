@@ -1,0 +1,805 @@
+% ชีทสรุป ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น (กลางภาค) — ฉบับอ่านง่าย
+% คอมไพล์ด้วย XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX)
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+% ฟอนต์ไทย: Laksaman (หน้าตาแบบ TH Sarabun มีใน TeX Live / Overleaf) ถ้าไม่มีจะใช้ Thonburi ของ macOS
+\IfFontExistsTF{Laksaman}{\setmainfont{Laksaman}[Scale=1.3]}{%
+ \IfFontExistsTF{Laksaman.otf}{\setmainfont{Laksaman.otf}[Scale=1.3,BoldFont=Laksaman-Bold.otf]}{%
+  \setmainfont{Thonburi}[Scale=1.0]}}
+\setmathfont{latinmodern-math.otf}[Scale=1.22]
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 0.01pt
+\linespread{1.3}
+\raggedright
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{trees}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage{booktabs,array}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+
+\definecolor{acc}{HTML}{D9361A}
+\definecolor{ink}{HTML}{1A1716}
+\definecolor{soft}{HTML}{FFF0EA}
+\definecolor{blue}{HTML}{1F5F99}
+\definecolor{bluesoft}{HTML}{EAF2FA}
+\definecolor{green}{HTML}{2E7D4F}
+\definecolor{greensoft}{HTML}{E9F5EE}
+\definecolor{warn}{HTML}{B3261E}
+\definecolor{warnsoft}{HTML}{FDECEA}
+\definecolor{gray1}{HTML}{6B6461}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlist{topsep=2pt,itemsep=3pt,leftmargin=1.6em}
+\renewcommand{\arraystretch}{1.35}
+
+% หัวข้อใหญ่: ขึ้นหน้าใหม่ทุกหัวข้อ
+\titleformat{\section}[block]{\newpage\huge\bfseries\color{ink}}
+  {\colorbox{acc}{\color{white}\,หัวข้อ \thesection\,}\\[4pt]}{0pt}{}[\vspace{2pt}{\color{acc}\rule{\linewidth}{1.5pt}}]
+\titlespacing*{\section}{0pt}{0pt}{10pt}
+\titleformat{\subsection}{\Large\bfseries\color{acc}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{14pt}{4pt}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{gray1}ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น}
+\rhead{\small\color{gray1}\nouppercase{\leftmark}}
+\cfoot{\small หน้า \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\sectionmark}[1]{\markboth{หัวข้อ \thesection}{}}
+
+% ---------- กล่องแบบเดียวกันทุกหัวข้อ ----------
+\newtcolorbox{what}{enhanced,breakable,colback=bluesoft,colframe=blue,boxrule=0pt,leftrule=4pt,arc=2pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,
+  fontupper=\large,before upper={{\bfseries\color{blue}คืออะไร?}\par\smallskip}}
+\newtcolorbox{formula}[1][สูตร]{enhanced,colback=soft,colframe=acc,boxrule=1pt,arc=3pt,
+  left=10pt,right=10pt,top=6pt,bottom=8pt,before upper={{\bfseries\color{acc}#1}\par}}
+\newtcolorbox{howto}{enhanced,breakable,colback=white,colframe=ink!25,boxrule=0.8pt,arc=3pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before upper={{\bfseries วิธีทำทีละขั้น}\par}}
+\newtcolorbox{careful}{enhanced,breakable,colback=warnsoft,colframe=warn,boxrule=0pt,leftrule=4pt,arc=2pt,
+  left=10pt,right=10pt,top=6pt,bottom=6pt,before upper={{\bfseries\color{warn}ระวัง!}\par}}
+\newtcolorbox{example}[1]{enhanced,breakable,colback=white,colframe=ink!30,boxrule=0.8pt,arc=3pt,
+  left=12pt,right=12pt,top=8pt,bottom=8pt,
+  title={\bfseries #1},colbacktitle=ink!8,coltitle=ink,fonttitle=\large}
+\newcommand{\problem}[1]{{\bfseries โจทย์}\par #1\par\smallskip}
+\newcommand{\step}[2]{\par\textbf{\color{acc}ขั้นที่ #1}\quad #2\par}
+\newcommand{\answer}[1]{\par\smallskip\begin{tcolorbox}[colback=greensoft,colframe=green,boxrule=0pt,leftrule=4pt,arc=2pt,left=8pt,top=3pt,bottom=3pt]\textbf{\color{green}คำตอบ}\quad #1\end{tcolorbox}}
+
+\newcommand{\nCr}[2]{\binom{#1}{#2}}
+\tcbset{halign=flush left}
+
+\pgfplotsset{distbar/.style={ybar,bar width=0.6,ymin=0,axis lines=left,
+  width=0.8\linewidth,height=5.5cm,cycle list={{fill=acc,draw=acc}},enlarge x limits=0.08,
+  xlabel={ค่าของ $X$},ylabel={ความน่าจะเป็น},
+  tick label style={font=\small},label style={font=\normalsize},
+  nodes near coords,nodes near coords style={font=\small,color=ink}}}
+
+\begin{document}
+
+%======================== หน้าแรก ========================
+\thispagestyle{empty}
+\begin{tcolorbox}[colback=acc,colupper=white,boxrule=0pt,arc=4pt,left=16pt,right=16pt,top=14pt,bottom=14pt]
+{\large สรุปเตรียมสอบกลางภาค (เลือกตอบ 10 ข้อ)}\par\medskip
+{\fontsize{25}{32}\selectfont\bfseries ตัวแปรสุ่มและ\\การแจกแจงความน่าจะเป็น\par}
+\end{tcolorbox}
+
+\subsection*{ชีทนี้อ่านยังไง}
+ทุกหัวข้อเรียงเหมือนกันหมด อ่านจากบนลงล่างได้เลย
+\begin{enumerate}
+\item {\color{blue}\bfseries คืออะไร?} \,— อธิบายสั้น ๆ ด้วยภาษาง่าย ๆ
+\item {\color{acc}\bfseries สูตร} \,— สูตรที่ต้องจำ
+\item {\bfseries วิธีทำทีละขั้น} \,— ลำดับการคิดเวลาเจอโจทย์
+\item {\bfseries ตัวอย่าง} \,— โจทย์จากชีท ทำให้ดูทีละขั้น และมี {\color{green}\bfseries คำตอบ} ปิดท้าย
+\item {\color{warn}\bfseries ระวัง!} \,— จุดที่คนมักตอบผิด
+\end{enumerate}
+หน้าสุดท้ายมี \textbf{ตารางสรุปสูตรทั้งหมด} ไว้ทวนก่อนเข้าห้องสอบ
+
+\subsection*{สัญลักษณ์ที่ใช้ในชีทนี้}
+\begin{tabular}{@{}>{\centering\arraybackslash}P{2.6cm}P{4.2cm}P{8cm}@{}}
+\toprule
+\textbf{สัญลักษณ์} & \textbf{อ่านว่า} & \textbf{หมายถึง}\\\midrule
+$X$ & เอ็กซ์ตัวใหญ่ & ตัวแปรสุ่ม (สิ่งที่โจทย์ให้นับ เช่น จำนวนหัว)\\
+$x$ & เอ็กซ์ตัวเล็ก & ค่าหนึ่งที่ $X$ เป็นได้ เช่น 0, 1, 2\\
+$P(X=x)$ & พี เอ็กซ์เท่ากับเอ็กซ์ & โอกาสที่ $X$ จะออกมาเท่ากับ $x$\\
+$\mu$ & มิว & ค่าคาดหมาย = ค่าเฉลี่ยถ้าทำซ้ำหลาย ๆ ครั้ง\\
+$\sigma^2$ & ซิกมากำลังสอง & ความแปรปรวน\\
+$\sigma$ & ซิกมา & ส่วนเบี่ยงเบนมาตรฐาน (ค่าห่างจาก $\mu$ โดยประมาณ)\\
+$\sum$ & ซิกมาตัวใหญ่ & ``เอามาบวกกันทั้งหมด''\\
+$n$, $p$ & เอ็น, พี & จำนวนครั้งที่ทดลอง, โอกาสสำเร็จในแต่ละครั้ง\\
+$\nCr{n}{r}$ & เอ็นเลือกอาร์ & จำนวนวิธีเลือก $r$ สิ่งจาก $n$ สิ่ง\\
+\bottomrule
+\end{tabular}
+
+\subsection*{หัวข้อในชีท}
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}P{6.2cm}r>{\raggedright\arraybackslash}P{6.8cm}@{}}
+1 & ชนิดของตัวแปรสุ่ม & 6 & การแจกแจงเอกรูป: เป็นหรือไม่เป็น\\
+2 & ค่าที่เป็นไปได้ของ $X$ & 7 & ค่าคาดหมายของการแจกแจงเอกรูป\\
+3 & ความน่าจะเป็น $P(X=x)$ & 8 & การจัดหมู่ $\nCr{n}{r}$\\
+4 & ค่าคาดหมาย: ได้เปรียบหรือเสียเปรียบ & 9 & การแจกแจงทวินาม\\
+5 & $\mu$ และ $\sigma$ & 10 & $\mu$ และ $\sigma$ ของทวินาม\\
+\end{tabular}
+
+%======================== 1 ========================
+\section{ชนิดของตัวแปรสุ่ม}
+
+\begin{what}
+\textbf{ตัวแปรสุ่ม} ($X$) คือ \textbf{ตัวเลขที่ได้จากการทดลองสุ่ม}\\
+เช่น โยนเหรียญ 3 ครั้ง แล้วนับว่าออกหัวกี่ครั้ง ผลลัพธ์แต่ละแบบจะได้ตัวเลขออกมา 1 ค่า
+\end{what}
+
+\begin{center}
+\begin{tikzpicture}[font=\normalsize]
+\node[draw=acc,thick,rounded corners,minimum width=3.4cm,minimum height=5.2cm] at (0,0) {};
+\node[font=\bfseries] at (0,3) {ผลการโยน};
+\foreach \o/\y in {HHH/2.1,HHT/1.5,HTH/0.9,THH/0.3,HTT/-0.3,THT/-0.9,TTH/-1.5,TTT/-2.1}
+  \node (o\o) at (0,\y) {\o};
+\node[draw=acc,thick,rounded corners,minimum width=2cm,minimum height=5.2cm] at (5,0) {};
+\node[font=\bfseries] at (5,3) {ค่าของ $X$};
+\foreach \v/\y in {3/1.65,2/0.55,1/-0.55,0/-1.65} \node[font=\Large\bfseries] (v\v) at (5,\y) {\v};
+\draw[->,acc,thick] (oHHH) -- (v3);
+\foreach \o in {HHT,HTH,THH} \draw[->,acc,thick] (o\o) -- (v2);
+\foreach \o in {HTT,THT,TTH} \draw[->,acc,thick] (o\o) -- (v1);
+\draw[->,acc,thick] (oTTT) -- (v0);
+\end{tikzpicture}\\[2pt]
+{\color{gray1}รูป: โยนเหรียญ 3 ครั้ง (H = หัว, T = ก้อย) ให้ $X$ = จำนวนหัว}
+\end{center}
+
+\subsection*{ตัวแปรสุ่มมี 2 ชนิด}
+\begin{tabular}{@{}P{3.3cm}P{6cm}P{6cm}@{}}
+\toprule
+& \textbf{ไม่ต่อเนื่อง} & \textbf{ต่อเนื่อง}\\\midrule
+\textbf{ได้มาจาก} & การ\textbf{นับ} & การ\textbf{วัด}\\
+\textbf{ค่าที่ได้} & เป็นค่าทีละค่า เช่น 0, 1, 2, 3 & เป็นช่วง เช่น ระหว่าง 150 ถึง 190\\
+\textbf{คำในโจทย์} & จำนวน\ldots, กี่ครั้ง, กี่คน, กี่ข้อ, ผลบวกแต้ม & ความสูง, น้ำหนัก, เวลา, ระยะทาง\\
+\textbf{ตัวอย่าง} & จำนวนหัวจากการโยนเหรียญ & ความสูงของนักเรียน\\\bottomrule
+\end{tabular}
+
+\begin{howto}
+\begin{enumerate}
+\item อ่านว่าโจทย์ให้ $X$ เป็นอะไร
+\item ถามตัวเองว่า ``ได้ค่ามาจากการ\textbf{นับ} หรือการ\textbf{วัด}?''
+\item นับ $\Rightarrow$ ไม่ต่อเนื่อง \qquad วัด $\Rightarrow$ ต่อเนื่อง
+\end{enumerate}
+\end{howto}
+
+\begin{example}{ตัวอย่าง (คำถามในชีท)}
+\problem{ตัวแปรสุ่มต่อไปนี้ เป็นแบบไม่ต่อเนื่องหรือต่อเนื่อง}
+1) $X_1$ = จำนวนข้อสอบที่ตอบถูก จากข้อสอบ 50 ข้อ\\
+\hspace*{1.5em}ได้มาจากการนับ (0, 1, 2, \ldots, 50) \ $\Rightarrow$ \ \textbf{\color{green}ไม่ต่อเนื่อง}\par
+2) $X_2$ = น้ำหนักของทารกแรกเกิด (กิโลกรัม)\\
+\hspace*{1.5em}ได้มาจากการวัด เป็นทศนิยมได้ทุกค่า \ $\Rightarrow$ \ \textbf{\color{green}ต่อเนื่อง}
+\end{example}
+
+%======================== 2 ========================
+\section{ค่าที่เป็นไปได้ของ $X$}
+
+\begin{what}
+คือ \textbf{ตัวเลขทุกตัวที่ $X$ มีโอกาสออกมาได้} เขียนรวมกันเป็นเซต\\
+เช่น โยนเหรียญ 3 ครั้ง นับจำนวนหัว จะได้ $x \in \{0, 1, 2, 3\}$
+\end{what}
+
+\begin{howto}
+\begin{enumerate}
+\item อ่านว่า $X$ นับหรือรวมอะไร
+\item หา\textbf{ค่าน้อยที่สุด} ที่เป็นไปได้
+\item หา\textbf{ค่ามากที่สุด} ที่เป็นไปได้
+\item ไล่ค่าตรงกลางให้ครบ แล้วตัดค่าที่เกิดขึ้นไม่ได้ออก
+\end{enumerate}
+\end{howto}
+
+\begin{example}{ตัวอย่างที่เจอบ่อย}
+\begin{tabular}{@{}P{6.2cm}P{3cm}P{5.6cm}@{}}
+\toprule
+\textbf{การทดลอง} & \textbf{$X$ คือ} & \textbf{ค่าที่เป็นไปได้}\\\midrule
+โยนเหรียญ 3 ครั้ง & จำนวนหัว & $\{0,1,2,3\}$\\
+ทอดลูกเต๋า 2 ลูก & ผลบวกแต้ม & $\{2,3,4,\dots,12\}$\\
+โยนเหรียญ 6 ครั้ง & จำนวนหัว & $\{0,1,2,\dots,6\}$\\
+หยิบเบี้ย 2 อันจากเบี้ยเลข 3, 5, 6, 7, 8, 11 (ไม่ใส่คืน) & ผลบวกเลข & $\{8,9,10,\dots,19\}$\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\textbf{ดูวิธีคิดข้อเบี้ย:} น้อยสุดคือ $3+5=8$ \ มากสุดคือ $8+11=19$ \ และได้ทุกค่าระหว่างนั้น
+\end{example}
+
+\begin{careful}
+\begin{itemize}
+\item นับจำนวนหัวจากการโยน $n$ ครั้ง ต้อง\textbf{เริ่มที่ 0} (ไม่ออกหัวเลยก็ได้) จึงมีทั้งหมด $n+1$ ค่า
+\item ผลบวกแต้มลูกเต๋า 2 ลูก \textbf{เริ่มที่ 2} ไม่ใช่ 1 (เพราะแต้มต่ำสุดของแต่ละลูกคือ 1)
+\end{itemize}
+\end{careful}
+
+%======================== 3 ========================
+\section{ความน่าจะเป็น $P(X=x)$}
+
+\begin{what}
+$P(X=x)$ คือ \textbf{โอกาสที่ $X$ จะออกมาเท่ากับ $x$}\\
+ถ้าเขียนโอกาสของทุกค่ารวมเป็นตาราง จะเรียกว่า \textbf{การแจกแจงความน่าจะเป็น}
+\end{what}
+
+\begin{formula}[สูตร (เลือกใช้ตามข้อมูลที่โจทย์ให้)]
+\[
+\text{ถ้าให้ตารางความถี่:}\quad P(X=x)=\frac{\text{ความถี่ของค่านั้น}}{\text{จำนวนทั้งหมด}}
+\]
+\[
+\text{ถ้าเป็นการทดลอง:}\quad P(X=x)=\frac{\text{จำนวนผลลัพธ์ที่ทำให้ } X=x}{\text{จำนวนผลลัพธ์ทั้งหมด}}
+\]
+\textbf{เช็กคำตอบทุกครั้ง:} ทุกค่าต้องอยู่ระหว่าง 0 ถึง 1 และ\textbf{รวมกันต้องได้ 1 พอดี}
+\end{formula}
+
+\begin{example}{ตัวอย่างที่ 2: โยนเหรียญ 3 ครั้ง ให้ $X$ = จำนวนหัว}
+\problem{จงเขียนการแจกแจงความน่าจะเป็นของ $X$ เป็นตารางและกราฟ}
+\step{1}{เขียนผลลัพธ์ทั้งหมดด้วยแผนภาพต้นไม้ ได้ $2\times2\times2 = 8$ แบบ}
+\begin{center}
+\begin{tikzpicture}[grow=right,level distance=2.3cm,
+  level 1/.style={sibling distance=3.2cm},level 2/.style={sibling distance=1.6cm},
+  level 3/.style={sibling distance=0.8cm},every node/.style={font=\normalsize}]
+\node{เริ่ม}
+ child{node{T} child{node{T} child{node[anchor=west]{T \quad $\to$ TTT, \ $X=0$}} child{node[anchor=west]{H \quad $\to$ TTH, \ $X=1$}}} child{node{H} child{node[anchor=west]{T \quad $\to$ THT, \ $X=1$}} child{node[anchor=west]{H \quad $\to$ THH, \ $X=2$}}}}
+ child{node{H} child{node{T} child{node[anchor=west]{T \quad $\to$ HTT, \ $X=1$}} child{node[anchor=west]{H \quad $\to$ HTH, \ $X=2$}}} child{node{H} child{node[anchor=west]{T \quad $\to$ HHT, \ $X=2$}} child{node[anchor=west]{H \quad $\to$ HHH, \ $X=3$}}}};
+\end{tikzpicture}
+\end{center}
+\step{2}{นับว่าแต่ละค่าของ $X$ เกิดได้กี่แบบ: \ $X=0$ ได้ 1 แบบ, $X=1$ ได้ 3 แบบ, $X=2$ ได้ 3 แบบ, $X=3$ ได้ 1 แบบ}
+\step{3}{หารด้วย 8 แล้วเขียนเป็นตาราง}
+\begin{center}
+\begin{tabular}{c|cccc|c}
+$x$ & 0 & 1 & 2 & 3 & รวม\\\hline
+$P(X=x)$ & $\frac18$ & $\frac38$ & $\frac38$ & $\frac18$ & 1 \ $\checkmark$
+\end{tabular}
+\end{center}
+\step{4}{วาดกราฟแท่ง}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[distbar,width=0.65\linewidth,height=5cm,xtick={0,1,2,3},ymax=0.47,
+  point meta=explicit symbolic,nodes near coords]
+\addplot coordinates {(0,0.125)[1/8] (1,0.375)[3/8] (2,0.375)[3/8] (3,0.125)[1/8]};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\begin{example}{ตัวอย่างที่ 1: จำนวนพี่น้องของนักเรียน 50 คน}
+\problem{สุ่มนักเรียน 1 คน ให้ $X$ = จำนวนพี่น้อง จงหา $P(X=x)$ ทุกค่า}
+\step{1}{นำความถี่ของแต่ละค่ามาหารด้วยจำนวนนักเรียนทั้งหมด (50 คน)}
+\begin{center}
+\begin{tabular}{l|ccccc|c}
+จำนวนพี่น้อง $x$ & 0 & 1 & 2 & 3 & 4 & รวม\\\hline
+ความถี่ (คน) & 6 & 22 & 17 & 4 & 1 & 50\\
+$P(X=x)$ & 0.12 & 0.44 & 0.34 & 0.08 & 0.02 & 1 \ $\checkmark$
+\end{tabular}
+\end{center}
+\step{2}{เช่น $P(X=0)=\frac{6}{50}=0.12$ \ แล้วเช็กผลรวม}
+\[0.12+0.44+0.34+0.08+0.02 = 1 \quad\text{ถูกต้อง}\]
+\end{example}
+
+\begin{example}{ตัวอย่างที่ 3: ทอดลูกเต๋า 2 ลูก ให้ $Y$ = ผลบวกแต้ม}
+\step{1}{ทำตารางบวกแต้ม $6\times6$ จะได้ผลลัพธ์ทั้งหมด 36 แบบ}
+\begin{center}
+\begin{tabular}{c|cccccc}
+\textbf{ลูกที่ 1 / ลูกที่ 2} & 1&2&3&4&5&6\\\hline
+1&2&3&4&5&6&\textbf{\color{acc}7}\\
+2&3&4&5&6&\textbf{\color{acc}7}&8\\
+3&4&5&6&\textbf{\color{acc}7}&8&9\\
+4&5&6&\textbf{\color{acc}7}&8&9&10\\
+5&6&\textbf{\color{acc}7}&8&9&10&11\\
+6&\textbf{\color{acc}7}&8&9&10&11&12
+\end{tabular}
+\end{center}
+\step{2}{นับว่าแต่ละผลบวกเกิดได้กี่ช่อง เช่น ผลบวก 7 อยู่ในแนวทแยงสีแดง ได้ 6 ช่อง}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[distbar,xtick={2,...,12},ymax=7.5,ylabel={จำนวนช่อง (จาก 36)},xlabel={ผลบวกแต้ม $y$},bar width=0.6]
+\addplot coordinates {(2,1)(3,2)(4,3)(5,4)(6,5)(7,6)(8,5)(9,4)(10,3)(11,2)(12,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\step{3}{นำจำนวนช่องหารด้วย 36}
+\[P(Y=7)=\frac{6}{36}=\frac16 \qquad\qquad P(Y=10)=\frac{3}{36}=\frac1{12}\]
+\end{example}
+
+%======================== 4 ========================
+\section{ค่าคาดหมาย: ได้เปรียบหรือเสียเปรียบ}
+
+\begin{what}
+\textbf{ค่าคาดหมาย} ($\mu$) คือ \textbf{ค่าเฉลี่ยที่จะได้ ถ้าทำซ้ำหลาย ๆ ครั้ง}\\
+โจทย์เกมหรือสลากจะถามว่า เล่นไปนาน ๆ แล้วผู้เล่น ``ได้เปรียบ'' หรือ ``เสียเปรียบ''
+\end{what}
+
+\begin{formula}
+\[
+\mu=\sum x\cdot P(X=x) \;=\; x_1P(x_1)+x_2P(x_2)+\dots
+\]
+\begin{center}
+\begin{tabular}{ccc}
+$\mu>0$ & $\mu<0$ & $\mu=0$\\
+\textbf{ได้เปรียบ} (โดยเฉลี่ยได้เงิน) & \textbf{เสียเปรียบ} (โดยเฉลี่ยเสียเงิน) & \textbf{ยุติธรรม}
+\end{tabular}
+\end{center}
+\end{formula}
+
+\begin{howto}
+\begin{enumerate}
+\item แยกกรณีทั้งหมด เช่น ชนะ / แพ้
+\item หา\textbf{เงินสุทธิ}ของแต่ละกรณี \;=\; เงินรางวัล $-$ ค่าตั๋ว \quad (ถ้าแพ้ เงินสุทธิ = $-$ค่าตั๋ว)
+\item หาโอกาสของแต่ละกรณี
+\item คูณ ``เงินสุทธิ × โอกาส'' ของทุกกรณี แล้วบวกกัน จะได้ $\mu$
+\item ดูเครื่องหมายของ $\mu$ แล้วตอบว่าได้เปรียบหรือเสียเปรียบ
+\end{enumerate}
+\textbf{ทางลัด:} \ $\mu_{\text{สุทธิ}} = (\text{ค่าเฉลี่ยของเงินรางวัล}) - \text{ค่าตั๋ว}$
+\end{howto}
+
+\begin{example}{ตัวอย่างที่ 5: เกมวงล้อเสี่ยงโชค}
+\problem{วงล้อมีเลข 1--7 โอกาสชี้แต่ละช่องเท่ากัน ค่าตั๋วครั้งละ 10 บาท ถ้าชี้เลขคี่ได้รางวัล 20 บาท\\ผู้เล่นได้เปรียบหรือเสียเปรียบ}
+\begin{center}
+\begin{tikzpicture}[scale=1.25]
+\foreach \i in {1,...,7}{
+  \pgfmathsetmacro{\a}{90-(\i-1)*360/7}
+  \pgfmathsetmacro{\b}{90-\i*360/7}
+  \pgfmathsetmacro{\m}{(\a+\b)/2}
+  \pgfmathtruncatemacro{\odd}{mod(\i,2)}
+  \ifnum\odd=1 \fill[acc!75] (0,0) -- (\a:1.4) arc (\a:\b:1.4) -- cycle;
+  \else \fill[ink!8] (0,0) -- (\a:1.4) arc (\a:\b:1.4) -- cycle; \fi
+  \draw[white,thick] (0,0) -- (\a:1.4);
+  \node[font=\large\bfseries] at (\m:1.0) {\i};}
+\draw[ink,thick] (0,0) circle (1.4);
+\draw[ink,-latex,line width=2pt] (0,0) -- (60:1.05);
+\fill[ink] (0,0) circle (2.5pt);
+\end{tikzpicture}\\
+{\color{gray1}ช่องสีส้ม = เลขคี่ (1, 3, 5, 7) มี 4 ช่องจาก 7 ช่อง}
+\end{center}
+\step{1}{แยกกรณี และหาเงินสุทธิ}
+\begin{center}
+\begin{tabular}{lccc}\toprule
+กรณี & เงินรางวัล & เงินสุทธิ (รางวัล $-$ 10) & โอกาส\\\midrule
+ได้เลขคี่ (ชนะ) & 20 & $+10$ & $\frac47$\\
+ได้เลขคู่ (แพ้) & 0 & $-10$ & $\frac37$\\\bottomrule
+\end{tabular}
+\end{center}
+\step{2}{คูณแล้วบวก}
+\[\mu = (10)\left(\frac47\right) + (-10)\left(\frac37\right) = \frac{40-30}{7} = \frac{10}{7} \approx 1.43 \text{ บาท}\]
+\step{3}{$\mu$ เป็นบวก}
+\answer{ผู้เล่น\textbf{ได้เปรียบ} ถ้าเล่นหลาย ๆ ครั้ง จะได้เงินเฉลี่ยครั้งละประมาณ 1.43 บาท}
+\end{example}
+
+\begin{example}{ตัวอย่างที่ 9: จับสลาก}
+\problem{สลาก 4 ใบ รางวัล 20, 50, 100, 500 บาท จับ 1 ใบ ค่าตั๋ว 150 บาท ได้เปรียบหรือเสียเปรียบ}
+\step{1}{ใช้ทางลัด: หาค่าเฉลี่ยของเงินรางวัล}
+\[\frac{20+50+100+500}{4}=\frac{670}{4}=167.5 \text{ บาท}\]
+\step{2}{หักค่าตั๋ว \quad $167.5-150=+17.5$ บาท}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[xbar,width=0.7\linewidth,height=3.6cm,xmin=0,xmax=210,axis lines=left,
+  ytick={0,1},yticklabels={ค่าตั๋ว,ค่าเฉลี่ยรางวัล},ymin=-0.6,ymax=1.6,bar width=0.5cm,
+  nodes near coords,xlabel={บาท},
+  tick label style={font=\small},nodes near coords style={font=\small}]
+\addplot[fill=ink!70,draw=ink!70] coordinates {(150,0)};
+\addplot[fill=acc,draw=acc] coordinates {(167.5,1)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\answer{เงินสุทธิเฉลี่ย $+17.5$ บาทต่อครั้ง (เป็นบวก) \ จึง\textbf{ได้เปรียบ}}
+\end{example}
+
+\begin{careful}
+\begin{itemize}
+\item อย่าลืมหักค่าตั๋ว
+\item ถ้าใส่เงินสุทธิในตารางไปแล้ว \textbf{ห้ามลบค่าตั๋วซ้ำอีกรอบ}
+\end{itemize}
+\end{careful}
+
+%======================== 5 ========================
+\section{ค่าเฉลี่ย $\mu$ และค่ากระจาย $\sigma$}
+
+\begin{what}
+$\mu$ (มิว) = \textbf{ค่าเฉลี่ย} ของ $X$\\
+$\sigma$ (ซิกมา) = \textbf{ค่ากระจาย} บอกว่าค่าของ $X$ ส่วนใหญ่อยู่ห่างจาก $\mu$ ประมาณเท่าไร\\
+$\sigma^2$ = \textbf{ความแปรปรวน} (คือ $\sigma$ ยกกำลังสอง)
+\end{what}
+
+\begin{formula}
+\[
+\mu=\sum x\cdot P(X=x)
+\]
+\[
+\sigma^2=\sum x^2\cdot P(X=x)\;-\;\mu^2
+\]
+\begin{center}(สูตรลัด คิดง่ายกว่าสูตรนิยาม $\sum(x-\mu)^2P(X=x)$ แต่ได้ค่าเท่ากัน)\end{center}
+\[
+\sigma=\sqrt{\sigma^2}
+\]
+\end{formula}
+
+\begin{howto}
+\begin{enumerate}
+\item ทำตาราง 4 คอลัมน์: \ $x$ \,|\, $P$ \,|\, $x\cdot P$ \,|\, $x^2\cdot P$
+\item บวกคอลัมน์ $x\cdot P$ \;$\Rightarrow$\; ได้ $\mu$
+\item บวกคอลัมน์ $x^2\cdot P$ แล้ว\textbf{ลบด้วย $\mu^2$} \;$\Rightarrow$\; ได้ $\sigma^2$
+\item ถอดรากที่สอง \;$\Rightarrow$\; ได้ $\sigma$
+\end{enumerate}
+\textbf{ทางลัด:} ถ้ากราฟแท่ง\textbf{สมมาตร} (ซ้ายขวาเหมือนกัน) $\mu$ คือค่าตรงกลางพอดี
+\end{howto}
+
+\begin{example}{ตัวอย่างที่ 6: โยนเหรียญ 3 ครั้ง ให้ $X$ = จำนวนหัว}
+\problem{จงหาค่าคาดหมาย ความแปรปรวน และส่วนเบี่ยงเบนมาตรฐานของ $X$}
+\step{1}{ทำตาราง 4 คอลัมน์}
+\begin{center}
+\begin{tabular}{cccc}\toprule
+$x$ & $P(X=x)$ & $x\cdot P$ & $x^2\cdot P$\\\midrule
+0 & $\frac18$ & $0$ & $0$\\
+1 & $\frac38$ & $\frac38$ & $\frac38$\\
+2 & $\frac38$ & $\frac68$ & $\frac{12}8$\\
+3 & $\frac18$ & $\frac38$ & $\frac98$\\\midrule
+\textbf{รวม} & 1 & $\frac{12}{8}=\mathbf{1.5}$ & $\frac{24}{8}=\mathbf{3}$\\\bottomrule
+\end{tabular}
+\end{center}
+\step{2}{$\mu$ = ผลรวมคอลัมน์ $x\cdot P$ \;=\; 1.5}
+\step{3}{$\sigma^2 = 3 - (1.5)^2 = 3 - 2.25 = 0.75$}
+\step{4}{$\sigma=\sqrt{0.75}\approx0.866$}
+\answer{$\mu=1.5$ \qquad $\sigma^2=0.75$ \qquad $\sigma\approx0.866$}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[distbar,width=0.65\linewidth,height=5.4cm,xtick={0,1,2,3},ymax=0.6,nodes near coords={}]
+\addplot coordinates {(0,0.125)(1,0.375)(2,0.375)(3,0.125)};
+\draw[ink,very thick,dashed] (axis cs:1.5,0) -- (axis cs:1.5,0.52) node[above,font=\small]{$\mu=1.5$};
+\draw[<->,ink,thick] (axis cs:0.634,0.44) -- (axis cs:2.366,0.44);
+\node[font=\small,anchor=east] at (axis cs:0.6,0.44) {$\mu-\sigma$};
+\node[font=\small,anchor=west] at (axis cs:2.4,0.44) {$\mu+\sigma$};
+\end{axis}
+\end{tikzpicture}\\
+{\color{gray1}กราฟสมมาตร $\mu$ จึงอยู่ตรงกลาง และค่าส่วนใหญ่อยู่ในช่วง $\mu\pm\sigma$}
+\end{center}
+\end{example}
+
+\begin{example}{ผลของตัวอย่างอื่นในชีท (ใช้วิธีเดียวกัน)}
+\begin{tabular}{@{}P{7.5cm}ccc@{}}\toprule
+\textbf{ตัวแปรสุ่ม} & $\mu$ & $\sigma^2$ & $\sigma$\\\midrule
+จำนวนพี่น้อง (ตัวอย่างที่ 4) & 1.44 & -- & --\\
+ผลบวกแต้มลูกเต๋า 2 ลูก (ตัวอย่างที่ 7) & 7 & $\frac{35}{6}\approx5.83$ & $\approx2.42$\\
+ผลบวกเบี้ย 2 อัน ไม่ใส่คืน (คำถามท้ายหัวข้อ) & $\frac{40}{3}\approx13.33$ & $\approx9.96$ & $\approx3.16$\\\bottomrule
+\end{tabular}
+
+\medskip
+\textbf{ดูวิธีคิดข้อพี่น้อง}
+\[\mu=0(0.12)+1(0.44)+2(0.34)+3(0.08)+4(0.02)=1.44 \text{ คน}\]
+\end{example}
+
+\begin{careful}
+\begin{itemize}
+\item โจทย์ถาม ``\textbf{ความแปรปรวน}'' \;$\Rightarrow$\; ตอบ $\sigma^2$ (ไม่ต้องถอดราก)
+\item โจทย์ถาม ``\textbf{ส่วนเบี่ยงเบนมาตรฐาน}'' \;$\Rightarrow$\; ตอบ $\sigma$ (ต้องถอดราก)
+\item ใช้สูตรลัดแล้ว \textbf{อย่าลืมลบ $\mu^2$}
+\end{itemize}
+\end{careful}
+
+%======================== 6 ========================
+\section{การแจกแจงเอกรูป: เป็นหรือไม่เป็น}
+
+\begin{what}
+\textbf{การแจกแจงเอกรูป} คือ การแจกแจงที่\textbf{ทุกค่าของ $X$ มีโอกาสเท่ากันหมด}\\
+ถ้า $X$ เป็นได้ $n$ ค่า \ แต่ละค่าจะมีโอกาส $\frac1n$ \ และกราฟแท่งจะ\textbf{สูงเท่ากันทุกแท่ง}
+\end{what}
+
+\begin{formula}[เงื่อนไข]
+\[
+P(X=x)=\frac{1}{n}\quad\text{เท่ากันทุกค่า}\qquad(n=\text{จำนวนค่าที่เป็นไปได้})
+\]
+\end{formula}
+
+\begin{center}
+\begin{minipage}[t]{0.47\linewidth}\centering
+\textbf{\color{green}เป็นเอกรูป}\\ลูกเต๋า 1 ลูก (ตัวอย่างที่ 8)\\[4pt]
+\begin{tikzpicture}
+\begin{axis}[distbar,width=\linewidth,height=4.6cm,xtick={1,...,6},ymax=0.26,ylabel={},xlabel={แต้ม},
+  nodes near coords={$\frac16$}]
+\addplot coordinates {(1,1/6)(2,1/6)(3,1/6)(4,1/6)(5,1/6)(6,1/6)};
+\end{axis}
+\end{tikzpicture}\\
+{\color{gray1}ทุกแท่งสูงเท่ากัน}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}\centering
+\textbf{\color{warn}ไม่เป็นเอกรูป}\\จำนวนหัว โยนเหรียญ 3 ครั้ง\\[4pt]
+\begin{tikzpicture}
+\begin{axis}[distbar,width=\linewidth,height=4.6cm,xtick={0,1,2,3},ymax=0.47,ylabel={},xlabel={จำนวนหัว},
+  cycle list={{fill=ink!35,draw=ink!35}},point meta=explicit symbolic,nodes near coords]
+\addplot coordinates {(0,0.125)[1/8] (1,0.375)[3/8] (2,0.375)[3/8] (3,0.125)[1/8]};
+\end{axis}
+\end{tikzpicture}\\
+{\color{gray1}แท่งสูงไม่เท่ากัน}
+\end{minipage}
+\end{center}
+
+\begin{howto}
+\begin{enumerate}
+\item หาค่าที่เป็นไปได้ทั้งหมด แล้วนับว่ามีกี่ค่า ($n$)
+\item หาโอกาสของแต่ละค่า
+\item ทุกค่าเท่ากับ $\frac1n$ \;$\Rightarrow$\; \textbf{เป็น} \qquad มีค่าใดค่าหนึ่งไม่เท่า \;$\Rightarrow$\; \textbf{ไม่เป็น}
+\end{enumerate}
+\end{howto}
+
+\begin{example}{คำถามท้ายหัวข้อในชีท}
+\begin{tabular}{@{}P{6.3cm}P{6.3cm}P{2cm}@{}}\toprule
+\textbf{ตัวแปรสุ่ม} & \textbf{เหตุผล} & \textbf{คำตอบ}\\\midrule
+$X_1$ = จำนวนหัว โยนเหรียญ 1 ครั้ง & $P(0)=P(1)=\frac12$ เท่ากัน & \textbf{\color{green}เป็น}\\
+$X_2$ = จำนวนก้อย โยนเหรียญ 10 ครั้ง & ได้ก้อย 5 ครั้งมีโอกาสมากกว่าได้ 0 ครั้ง & \textbf{\color{warn}ไม่เป็น}\\
+$X_3$ = ผลรวมเงินจากสลาก 2 ใบ (10, 30, 60, 80 บาท) & ผลรวมที่ได้คือ 40, 70, \textbf{90, 90}, 110, 140 \ (90 เกิดได้ 2 แบบ) & \textbf{\color{warn}ไม่เป็น}\\
+$X_4$ = จำนวนสินค้าเสีย 0--4 ชิ้น มีอย่างละ 16 กล่องจาก 80 กล่อง & ทุกค่ามีโอกาส $\frac{16}{80}=\frac15$ เท่ากัน & \textbf{\color{green}เป็น}\\\bottomrule
+\end{tabular}
+\end{example}
+
+\begin{careful}
+\textbf{จำง่าย ๆ:} ``ผลรวม'' หรือ ``จำนวนครั้ง'' จากการทำหลายรอบ มัก\textbf{ไม่เป็น}เอกรูป (ค่าตรงกลางเกิดได้หลายแบบ)\\
+ส่วนการ ``สุ่ม 1 ครั้ง จากของที่ไม่ซ้ำกันเลย'' มัก\textbf{เป็น}เอกรูป
+\end{careful}
+
+%======================== 7 ========================
+\section{ค่าคาดหมายของการแจกแจงเอกรูป}
+
+\begin{what}
+เพราะทุกค่ามีโอกาสเท่ากัน ค่าคาดหมายจึงเท่ากับ\textbf{ค่าเฉลี่ยธรรมดา}ของทุกค่า\\
+คือเอาทุกค่ามาบวกกัน แล้วหารด้วยจำนวนค่า
+\end{what}
+
+\begin{formula}
+\[
+\mu=\frac{x_1+x_2+\dots+x_n}{n}
+\]
+ถ้าเป็นเลขเรียงติดกัน เช่น $1,2,3,\dots,6$ \ ใช้ทางลัด \quad $\mu=\dfrac{\text{ค่าแรก}+\text{ค่าสุดท้าย}}{2}$
+\end{formula}
+
+\begin{example}{ตัวอย่างที่ 8: ทอดลูกเต๋า 1 ลูก}
+\step{1}{แต้มเป็นเลขเรียงติดกัน 1 ถึง 6 จึงใช้ทางลัดได้}
+\step{2}{$\mu=\dfrac{1+6}{2}=3.5$}
+\answer{$\mu=3.5$ \ (ทอดหลาย ๆ ครั้ง เฉลี่ยได้แต้มประมาณ 3.5)}
+\end{example}
+
+\begin{example}{ตัวอย่างที่ 9: จับสลาก 1 ใบจาก 4 ใบ}
+\step{1}{สลากแต่ละใบมีโอกาสเท่ากัน ($\frac14$) จึงเป็นเอกรูป}
+\step{2}{$\mu=\dfrac{20+50+100+500}{4}=\dfrac{670}{4}=167.5$}
+\answer{$\mu=167.5$ บาท}
+\end{example}
+
+%======================== 8 ========================
+\section{การจัดหมู่ $\nCr{n}{r}$}
+
+\begin{what}
+$\nCr{n}{r}$ คือ \textbf{จำนวนวิธีเลือกของ $r$ ชิ้น จากทั้งหมด $n$ ชิ้น} (ไม่สนใจลำดับ)\\
+ในหัวข้อนี้ใช้กับสูตรทวินาม เพื่อนับว่า ``สำเร็จ $x$ ครั้ง จาก $n$ ครั้ง'' เกิดได้กี่แบบ
+\end{what}
+
+\begin{formula}
+\[
+\nCr{n}{r}=\frac{n!}{r!\,(n-r)!}
+\qquad\text{โดย } n! = n\times(n-1)\times\dots\times2\times1
+\]
+\end{formula}
+
+\begin{howto}
+\textbf{วิธีคิดเร็ว:} เขียนตัวเลขลดลงจาก $n$ ไป $r$ ตัว เป็นตัวตั้ง แล้วหารด้วย $r!$
+\[
+\nCr{7}{2}=\frac{7\times6}{2\times1}=21
+\qquad\qquad
+\nCr{6}{3}=\frac{6\times5\times4}{3\times2\times1}=20
+\]
+\textbf{ค่าที่จำได้เลย:}\quad $\nCr{n}{0}=1$ \qquad $\nCr{n}{n}=1$ \qquad $\nCr{n}{1}=n$ \qquad $\nCr{n}{r}=\nCr{n}{n-r}$
+\end{howto}
+
+\subsection*{ตารางค่าที่ใช้บ่อย (ดูได้จากสามเหลี่ยมปาสคาล)}
+\begin{center}
+\begin{tikzpicture}[x=0.62cm,y=0.62cm,font=\normalsize]
+\foreach \n in {0,...,7}{
+  \node[gray1,anchor=east] at (-9.5,-\n) {แถว $n=\n$};
+  \foreach \k in {0,...,\n}{
+    \pgfmathtruncatemacro{\v}{factorial(\n)/(factorial(\k)*factorial(\n-\k))}
+    \node at ({\k*2-\n},-\n) {\v};}}
+\node[draw=acc,thick,circle,minimum size=0.75cm] at (-3,-7) {};
+\node[draw=acc,thick,circle,minimum size=0.75cm] at (0,-6) {};
+\end{tikzpicture}\\
+{\color{gray1}แถว $n$ ตำแหน่งที่ $r$ (นับจาก 0 ทางซ้าย) คือ $\nCr{n}{r}$ \quad เช่น วงกลมสีแดง: $\nCr{7}{2}=21$ และ $\nCr{6}{3}=20$}
+\end{center}
+
+%======================== 9 ========================
+\section{การแจกแจงทวินาม $X\sim B(n,p)$}
+
+\begin{what}
+ทำการทดลองเดิมซ้ำ $n$ ครั้ง แล้วนับว่า\textbf{สำเร็จกี่ครั้ง} \ จำนวนครั้งที่สำเร็จนี้คือ $X$\\
+เขียนว่า $X\sim B(n,p)$ \ อ่านว่า ``$X$ มีการแจกแจงทวินาม ทำ $n$ ครั้ง โอกาสสำเร็จครั้งละ $p$''
+\end{what}
+
+\subsection*{เช็กก่อนว่าเป็นทวินามไหม (ต้องครบทั้ง 3 ข้อ)}
+\begin{tcolorbox}[colback=white,colframe=ink!30,boxrule=0.8pt,arc=3pt]
+\begin{enumerate}
+\item[\textbf{\color{green}1.}] ทำซ้ำ $n$ ครั้ง และแต่ละครั้ง\textbf{ไม่มีผลต่อกัน} \;(เช่น โยนเหรียญซ้ำ, ทอดลูกเต๋าซ้ำ, หยิบแบบใส่คืน)
+\item[\textbf{\color{green}2.}] แต่ละครั้งมีผลแค่ \textbf{2 แบบ} คือ สำเร็จ หรือ ไม่สำเร็จ
+\item[\textbf{\color{green}3.}] โอกาสสำเร็จ $p$ \textbf{เท่ากันทุกครั้ง}
+\end{enumerate}
+\textbf{\color{warn}ตัวอย่างที่ไม่ใช่:} หยิบของแบบ\textbf{ไม่ใส่คืน} เพราะโอกาสเปลี่ยนไปทุกครั้ง
+\end{tcolorbox}
+
+\begin{formula}
+\[
+P(X=x)=\nCr{n}{x}\;p^{\,x}\;(1-p)^{\,n-x}\qquad x=0,1,2,\dots,n
+\]
+\begin{tabular}{@{}l@{\quad}l@{}}
+$\nCr{n}{x}$ & = จำนวนแบบที่สำเร็จ $x$ ครั้ง จาก $n$ ครั้ง\\
+$p^{\,x}$ & = โอกาสสำเร็จ คูณกัน $x$ ครั้ง\\
+$(1-p)^{\,n-x}$ & = โอกาสไม่สำเร็จ คูณกันในครั้งที่เหลือ\\
+\end{tabular}
+\end{formula}
+
+\begin{howto}
+\begin{enumerate}
+\item ตัดสินว่า ``สำเร็จ'' คืออะไร แล้วหา $n$ และ $p$
+\item แปลงคำในโจทย์เป็นค่า $x$ ที่ต้องใช้ (ดูตารางด้านล่าง)
+\item แทนสูตรทีละค่า แล้วบวกกัน
+\end{enumerate}
+\begin{center}
+\begin{tabular}{ll}\toprule
+\textbf{คำในโจทย์} & \textbf{ค่า $x$ ที่ต้องบวก}\\\midrule
+``อย่างน้อย 3'' & $3,4,\dots,n$ \quad หรือใช้ $1-P(X\le2)$\\
+``ไม่เกิน 1'' & $0,1$\\
+``น้อยกว่า 3'' & $0,1,2$ \quad (ไม่รวม 3)\\
+``มากกว่า 4'' & $5,6,\dots,n$ \quad (ไม่รวม 4)\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{ทางลัด:} ถ้าฝั่งตรงข้ามมีจำนวนค่าน้อยกว่า ให้ใช้ $P(\text{ที่ถาม}) = 1-P(\text{ฝั่งตรงข้าม})$
+\end{howto}
+
+\begin{example}{ตัวอย่างที่ 10: ทอดลูกเต๋า 7 ครั้ง}
+\problem{ให้ $X$ = จำนวนครั้งที่ขึ้นแต้ม 5 \ จงหาความน่าจะเป็นที่ขึ้นแต้ม 5 จำนวน 5 ครั้ง}
+\step{1}{เช็ก 3 ข้อ: ทอดซ้ำ 7 ครั้งไม่มีผลต่อกัน, มีแค่ขึ้น 5 หรือไม่ขึ้น, โอกาส $\frac16$ เท่ากันทุกครั้ง\\ครบ 3 ข้อ จึงเป็นทวินาม $X\sim B(7,\tfrac16)$}
+\step{2}{$n=7$, \ $p=\frac16$, \ $1-p=\frac56$, \ $x=5$}
+\step{3}{แทนสูตร}
+\[
+P(X=5)=\nCr{7}{5}\left(\frac16\right)^5\left(\frac56\right)^2 = 21\times\frac{1}{7776}\times\frac{25}{36}=\frac{525}{279936}
+\]
+\answer{$P(X=5)\approx0.0019$ \ (โอกาสน้อยมาก ตรงกับกราฟที่แท่ง $x=5$ แทบมองไม่เห็น)}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[distbar,xtick={0,...,7},ymax=0.47,xlabel={จำนวนครั้งที่ขึ้นแต้ม 5},
+  nodes near coords={\pgfmathprintnumber[fixed,precision=3]{\pgfplotspointmeta}}]
+\addplot coordinates {(0,0.2791)(1,0.3907)(2,0.2344)(3,0.0781)(4,0.0156)(5,0.0019)(6,0.0001)(7,0.0000)};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\begin{example}{ตัวอย่างที่ 11: ยาสมุนไพรรักษามะเร็ง}
+\problem{โอกาสหายของผู้ป่วยแต่ละคน $=0.5$ \ สุ่มผู้ป่วย 6 คน \ จงหาความน่าจะเป็นที่หาย\textbf{อย่างน้อย 3 คน}}
+\step{1}{$X$ = จำนวนคนที่หาย \;$\Rightarrow$\; $X\sim B(6,\,0.5)$}
+\step{2}{``อย่างน้อย 3'' คือ $x=3,4,5,6$}
+\step{3}{เพราะ $p=1-p=0.5$ ทุกค่ามี $(0.5)^6=\frac{1}{64}$ เหมือนกัน เหลือแค่บวกค่า $\nCr{6}{x}$}
+\[
+P(X\ge3)=\frac{\nCr63+\nCr64+\nCr65+\nCr66}{64}=\frac{20+15+6+1}{64}=\frac{42}{64}=\frac{21}{32}
+\]
+\answer{$P(X\ge3)=\dfrac{21}{32}\approx0.656$}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[distbar,xtick={0,...,6},ymax=0.42,xlabel={จำนวนคนที่หาย},point meta=explicit symbolic,nodes near coords]
+\addplot[fill=ink!30,draw=ink!30] coordinates {(0,1/64)[1/64] (1,6/64)[6/64] (2,15/64)[15/64]};
+\addplot[fill=acc,draw=acc] coordinates {(3,20/64)[20/64] (4,15/64)[15/64] (5,6/64)[6/64] (6,1/64)[1/64]};
+\end{axis}
+\end{tikzpicture}\\
+{\color{gray1}แท่งสีส้มรวมกัน คือ $P(X\ge3)$}
+\end{center}
+\end{example}
+
+\begin{example}{ตัวอย่างที่ 12: ตรวจคุณภาพสินค้า}
+\problem{โอกาสสินค้าชำรุดชิ้นละ 0.05 \ สุ่มตรวจกล่องละ 5 ชิ้น \ ถ้าชำรุด\textbf{ไม่เกิน 1 ชิ้น} กล่องนั้นผ่าน\\
+1) จงหาโอกาสที่กล่องหนึ่งผ่าน \qquad 2) ส่งตรวจ 100 กล่อง จะผ่านประมาณกี่กล่อง}
+\step{1}{$X$ = จำนวนชิ้นที่ชำรุด \;$\Rightarrow$\; $X\sim B(5,\,0.05)$ \ และ \ $1-p=0.95$}
+\step{2}{``ไม่เกิน 1'' คือ $x=0,1$}
+\[
+P(X\le1)=\underbrace{(0.95)^5}_{x=0}+\underbrace{5(0.05)(0.95)^4}_{x=1}=0.7738+0.2036=0.9774
+\]
+\step{3}{100 กล่อง \;$\Rightarrow$\; $100\times0.9774=97.74$}
+\answer{1) $\approx0.9774$ \qquad 2) ผ่านประมาณ \textbf{98 กล่อง}}
+\end{example}
+
+\begin{example}{คำถามท้ายบท ข้อ 1}
+\problem{กำหนด $X\sim B(6,\,0.3)$ \ จงหา $P(X\le2)$}
+\step{1}{$n=6$, \ $p=0.3$, \ $1-p=0.7$ \ และ ``$\le2$'' คือ $x=0,1,2$}
+\step{2}{แทนสูตรทีละค่าแล้วบวก}
+\[
+P(X\le2)=\underbrace{(0.7)^6}_{0.1176}+\underbrace{6(0.3)(0.7)^5}_{0.3025}+\underbrace{15(0.3)^2(0.7)^4}_{0.3241}
+\]
+\answer{$P(X\le2)\approx0.7443$}
+\end{example}
+
+\begin{example}{คำถามท้ายบท ข้อ 2: เหรียญไม่เที่ยงตรง}
+\problem{โอกาสออก\textbf{ก้อย} = 0.6 \ โยน 6 ครั้ง ให้ $X$ = จำนวน\textbf{หัว}}
+\step{1}{โจทย์นับ ``หัว'' \;$\Rightarrow$\; $p = 1-0.6 = 0.4$ \quad ดังนั้น $X\sim B(6,\,0.4)$}
+\step{2}{ค่าที่เป็นไปได้ \ $\{0,1,2,3,4,5,6\}$ \ และเป็นทวินาม (โยนซ้ำ 6 ครั้ง, 2 ผล, $p$ คงที่)}
+\step{3}{ขึ้นหัว\textbf{น้อยกว่า 3} ครั้ง คือ $x=0,1,2$}
+\begin{align*}
+P(X<3)&=(0.6)^6+6(0.4)(0.6)^5+15(0.4)^2(0.6)^4\\
+&=0.0467+0.1866+0.3110
+\end{align*}
+\step{4}{หาค่าเฉลี่ยและความแปรปรวนด้วยสูตรทวินาม}
+\[\mu=np=6(0.4)=2.4 \qquad \sigma^2=np(1-p)=6(0.4)(0.6)=1.44\]
+\answer{$P(X<3)\approx0.5443$ \qquad $\mu=2.4$ ครั้ง \qquad $\sigma^2=1.44$ \qquad $\sigma=1.2$}
+\end{example}
+
+\begin{careful}
+\begin{itemize}
+\item ถ้าโจทย์ให้โอกาสของสิ่งที่\textbf{ไม่ได้นับ} (เช่น ให้โอกาสก้อย แต่นับหัว) ต้องใช้ $p = 1-\text{ค่านั้น}$
+\item ``น้อยกว่า'' และ ``มากกว่า'' \textbf{ไม่รวม}ตัวมันเอง \;\; ``ไม่เกิน'' และ ``อย่างน้อย'' \textbf{รวม}ตัวมันเอง
+\end{itemize}
+\end{careful}
+
+%======================== 10 ========================
+\section{$\mu$ และ $\sigma$ ของการแจกแจงทวินาม}
+
+\begin{what}
+ถ้ารู้แล้วว่า $X\sim B(n,p)$ \ \textbf{ไม่ต้องทำตาราง} \ ใช้สูตรสั้นด้านล่างได้เลย
+\end{what}
+
+\begin{formula}
+\[
+\mu=np\qquad\qquad \sigma^2=np(1-p)\qquad\qquad \sigma=\sqrt{np(1-p)}
+\]
+\end{formula}
+
+\begin{howto}
+\begin{enumerate}
+\item หา $n$ และ $p$
+\item แทนสูตร $\mu=np$
+\item แทนสูตร $\sigma^2=np(1-p)$ แล้วถอดรากถ้าโจทย์ถาม $\sigma$
+\end{enumerate}
+\end{howto}
+
+\begin{example}{ตัวอย่างจากชีท}
+\begin{tabular}{@{}P{5.2cm}ccc@{}}\toprule
+\textbf{การแจกแจง} & $\mu=np$ & $\sigma^2=np(1-p)$ & $\sigma$\\\midrule
+$B(7,\frac16)$ \ ลูกเต๋าขึ้นแต้ม 5 & $\frac76\approx1.17$ & $\frac{35}{36}\approx0.97$ & $\approx0.99$\\
+$B(6,0.5)$ \ ผู้ป่วยที่หาย & 3 & 1.5 & $\approx1.22$\\
+$B(6,0.4)$ \ เหรียญขึ้นหัว & 2.4 & 1.44 & 1.2\\\bottomrule
+\end{tabular}
+
+\medskip
+\textbf{อธิบายความหมาย (ตัวอย่างที่ 11)}
+\[\mu=6(0.5)=3 \qquad \sigma=\sqrt{6(0.5)(0.5)}=\sqrt{1.5}\approx1.22\]
+\answer{ถ้าสุ่มผู้ป่วยกลุ่มละ 6 คนหลาย ๆ กลุ่ม จะหายเฉลี่ยกลุ่มละ 3 คน \ และส่วนใหญ่หายอยู่ในช่วงประมาณ $3\pm1.22$ คน}
+\end{example}
+
+\begin{careful}
+\begin{itemize}
+\item $1-p$ คือโอกาส\textbf{ไม่}สำเร็จ \ อย่าใช้ $p$ ซ้ำสองครั้ง
+\item ถาม ``ความแปรปรวน'' ตอบ $\sigma^2$ \;\; ถาม ``ส่วนเบี่ยงเบนมาตรฐาน'' ตอบ $\sigma$
+\end{itemize}
+\end{careful}
+
+%======================== ตารางสรุปสูตร ========================
+\newpage
+\markboth{สรุปสูตร}{}
+{\huge\bfseries ตารางสรุปสูตรทั้งหมด}\par
+{\color{acc}\rule{\linewidth}{1.5pt}}
+
+\begin{center}
+\renewcommand{\arraystretch}{2}
+\begin{tabular}{@{}P{4cm}P{6.2cm}P{5.3cm}@{}}\toprule
+\textbf{เรื่อง} & \textbf{สูตร} & \textbf{ใช้เมื่อ / จำว่า}\\\midrule
+ความน่าจะเป็น & $P(X=x)=\dfrac{\text{ความถี่}}{\text{ทั้งหมด}}$ & รวมทุกค่าต้องได้ 1\\
+ค่าคาดหมาย & $\mu=\sum x\cdot P(X=x)$ & $\mu>0$ ได้เปรียบ, $\mu<0$ เสียเปรียบ\\
+ความแปรปรวน & $\sigma^2=\sum x^2 P(X=x)-\mu^2$ & อย่าลืมลบ $\mu^2$\\
+ส่วนเบี่ยงเบนมาตรฐาน & $\sigma=\sqrt{\sigma^2}$ & ถอดรากความแปรปรวน\\
+เอกรูป & $P(X=x)=\dfrac1n$ ทุกค่า & กราฟแท่งสูงเท่ากันหมด\\
+ค่าคาดหมายเอกรูป & $\mu=\dfrac{x_1+\dots+x_n}{n}$ & ค่าเฉลี่ยธรรมดา\\
+จัดหมู่ & $\nCr{n}{r}=\dfrac{n!}{r!(n-r)!}$ & $\nCr72=\frac{7\times6}{2\times1}=21$\\
+ทวินาม & $P(X=x)=\nCr{n}{x}p^x(1-p)^{n-x}$ & เช็ก 3 ข้อก่อน: ซ้ำ $n$ ครั้ง, 2 ผล, $p$ คงที่\\
+$\mu$ ทวินาม & $\mu=np$ & ไม่ต้องทำตาราง\\
+$\sigma$ ทวินาม & $\sigma=\sqrt{np(1-p)}$ & $\sigma^2=np(1-p)$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\vfill
+{\small\color{gray1}สรุปจากชีท ``ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น'' หน้า 1--17 ตามหัวข้อกลางภาค \ คำตอบตัวอย่างทุกข้อคำนวณใหม่และตรวจด้วยโปรแกรมแล้ว}
+\end{document}

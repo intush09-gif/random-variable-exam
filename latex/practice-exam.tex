@@ -1,0 +1,387 @@
+% แนวข้อสอบกลางภาค: ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น (เลือกตอบ 10 ข้อ) พร้อมเฉลยละเอียด
+% คอมไพล์ด้วย XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX)
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\IfFontExistsTF{Laksaman}{\setmainfont{Laksaman}[Scale=1.3]}{%
+ \IfFontExistsTF{Laksaman.otf}{\setmainfont{Laksaman.otf}[Scale=1.3,BoldFont=Laksaman-Bold.otf]}{%
+  \setmainfont{Thonburi}[Scale=1.0]}}
+\setmathfont{latinmodern-math.otf}[Scale=1.22]
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 0.01pt
+\linespread{1.3}
+\raggedright
+
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+
+\definecolor{acc}{HTML}{D9361A}
+\definecolor{ink}{HTML}{1A1716}
+\definecolor{green}{HTML}{2E7D4F}
+\definecolor{greensoft}{HTML}{E9F5EE}
+\definecolor{warn}{HTML}{B3261E}
+\definecolor{warnsoft}{HTML}{FDECEA}
+\definecolor{bluesoft}{HTML}{EAF2FA}
+\definecolor{blue}{HTML}{1F5F99}
+\definecolor{gray1}{HTML}{6B6461}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{topsep=2pt,itemsep=2pt}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tcbset{halign=flush left}
+
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{gray1}แนวข้อสอบกลางภาค: ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น}
+\rhead{\small\color{gray1}\sheetpart}
+\cfoot{\small หน้า \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\sheetpart}{ข้อสอบ}
+
+% ---------- ข้อสอบ ----------
+\newcounter{q}
+% \qbox{โจทย์}
+\newcommand{\qbox}[1]{\stepcounter{q}\par\medskip
+  \begin{tcolorbox}[enhanced,colback=white,colframe=ink!25,boxrule=0.8pt,arc=3pt,
+    left=10pt,right=10pt,top=6pt,bottom=6pt]
+  {\bfseries\color{acc}ข้อ \theq.}\ \ #1}
+\newcommand{\qend}{\end{tcolorbox}}
+% ตัวเลือกแบบ 2 คอลัมน์ (ตัวเลือกสั้น)
+\newcommand{\choicestwo}[4]{\par\smallskip
+  \renewcommand{\arraystretch}{1.9}\begin{tabular}{@{}P{0.46\linewidth}P{0.46\linewidth}@{}}
+  ก.\ \ #1 & ข.\ \ #2\\[10pt] ค.\ \ #3 & ง.\ \ #4
+  \end{tabular}}
+% ตัวเลือกบรรทัดละข้อ (ตัวเลือกยาว)
+\newcommand{\choicesone}[4]{\par\smallskip
+  \begin{tabular}{@{}l@{\ \ }P{0.88\linewidth}@{}}
+  ก. & #1\\ ข. & #2\\ ค. & #3\\ ง. & #4
+  \end{tabular}}
+
+% ---------- เฉลย ----------
+\newtcolorbox{sol}[2]{enhanced,breakable,colback=white,colframe=ink!30,boxrule=0.8pt,arc=3pt,
+  left=12pt,right=12pt,top=8pt,bottom=8pt,
+  title={\bfseries ข้อ #1 \hfill {\color{green}ตอบ #2}},colbacktitle=ink!8,coltitle=ink,fonttitle=\large}
+\newcommand{\topic}[1]{{\color{blue}\small หัวข้อ: #1}\par}
+\newcommand{\step}[2]{\par\textbf{\color{acc}ขั้นที่ #1}\quad #2\par}
+\newcommand{\why}[1]{\par\smallskip\begin{tcolorbox}[colback=warnsoft,colframe=warn,boxrule=0pt,leftrule=4pt,arc=2pt,left=8pt,top=3pt,bottom=3pt]\textbf{\color{warn}ตัวเลือกอื่นผิดเพราะ}\par #1\end{tcolorbox}}
+\newcommand{\nCr}[2]{\binom{#1}{#2}}
+
+\begin{document}
+
+%======================== หัวกระดาษ ========================
+\thispagestyle{empty}
+\begin{tcolorbox}[colback=acc,colupper=white,boxrule=0pt,arc=4pt,left=16pt,right=16pt,top=12pt,bottom=12pt]
+{\large แนวข้อสอบกลางภาค \ วิชาคณิตศาสตร์}\par\smallskip
+{\fontsize{22}{28}\selectfont\bfseries ตัวแปรสุ่มและ\\การแจกแจงความน่าจะเป็น\par}
+\smallskip
+{\large เลือกตอบ 10 ข้อ \quad ข้อละ 1 คะแนน \quad เวลา 30 นาที}
+\end{tcolorbox}
+
+\medskip
+\begin{tabular}{@{}l@{\ \ }p{7.5cm}@{\qquad}l@{\ \ }p{2cm}@{\qquad}l@{\ \ }p{2cm}@{}}
+ชื่อ--สกุล & \hrulefill & เลขที่ & \hrulefill & คะแนน & \hrulefill\ /10
+\end{tabular}
+
+\begin{tcolorbox}[colback=bluesoft,colframe=blue,boxrule=0pt,leftrule=4pt,arc=2pt,left=10pt,top=5pt,bottom=5pt]
+\textbf{\color{blue}คำชี้แจง}\quad เลือกคำตอบที่ถูกที่สุดเพียงข้อเดียว แล้วกาลงในกระดาษคำตอบท้ายข้อสอบ\\
+ใช้เครื่องคิดเลขได้ \ \ ข้อสอบเรียงตามหัวข้อที่ออกสอบ \ \ เฉลยละเอียดอยู่หลังกระดาษคำตอบ
+\end{tcolorbox}
+
+%======================== ข้อ 1 ========================
+\qbox{ข้อใดเป็น\textbf{ตัวแปรสุ่มต่อเนื่อง}}
+\choicesone
+{จำนวนนักเรียนที่มาสายในหนึ่งวัน}
+{จำนวนครั้งที่ต้องโยนเหรียญจนกว่าจะขึ้นหัว}
+{เวลาที่นักกีฬาคนหนึ่งใช้วิ่งระยะทาง 100 เมตร}
+{ผลบวกแต้มจากการทอดลูกเต๋า 3 ลูกพร้อมกัน}
+\qend
+
+%======================== ข้อ 2 ========================
+\qbox{ทอดลูกเต๋าที่เที่ยงตรง 2 ลูกพร้อมกัน 1 ครั้ง ให้ $X$ คือ\textbf{ผลต่าง}ของแต้มบนลูกเต๋าทั้งสอง\\
+(นำแต้มที่มากกว่าลบด้วยแต้มที่น้อยกว่า) \ เซตของค่าที่เป็นไปได้ทั้งหมดของ $X$ คือข้อใด}
+\choicestwo
+{$\{1,2,3,4,5\}$}
+{$\{0,1,2,3,4,5,6\}$}
+{$\{2,3,4,\dots,12\}$}
+{$\{0,1,2,3,4,5\}$}
+\qend
+
+%======================== ข้อ 3 ========================
+\qbox{กล่องใบหนึ่งมีลูกบอลสีแดง 3 ลูก และสีขาว 2 ลูก สุ่มหยิบลูกบอล 2 ลูกพร้อมกัน\\
+ให้ $X$ คือจำนวนลูกบอลสีแดงที่หยิบได้ \ $P(X=1)$ เท่ากับข้อใด}
+\choicestwo
+{$\dfrac{1}{10}$}
+{$\dfrac{3}{10}$}
+{$\dfrac{2}{5}$}
+{$\dfrac{3}{5}$}
+\qend
+
+%======================== ข้อ 4 ========================
+\qbox{เกมทอดลูกเต๋า 1 ลูก ผู้เล่นต้องจ่ายค่าเล่นครั้งละ 25 บาท \ ถ้าได้แต้ม 6 จะได้รับเงิน 90 บาท\\
+ถ้าได้แต้ม 5 จะได้รับเงิน 30 บาท \ ถ้าได้แต้มอื่นจะไม่ได้รับเงิน\\
+ถ้าเล่นเกมนี้หลาย ๆ ครั้ง ข้อใดถูกต้อง}
+\choicesone
+{ผู้เล่นได้เปรียบ โดยเฉลี่ยได้เงินครั้งละ 5 บาท}
+{ผู้เล่นเสียเปรียบ โดยเฉลี่ยเสียเงินครั้งละ 5 บาท}
+{เกมนี้ยุติธรรม}
+{ผู้เล่นเสียเปรียบ โดยเฉลี่ยเสียเงินครั้งละ 20 บาท}
+\qend
+
+%======================== ข้อ 5 ========================
+\qbox{กำหนดการแจกแจงความน่าจะเป็นของตัวแปรสุ่ม $X$ ดังตาราง
+\begin{center}
+\begin{tabular}{c|cccc}
+$x$ & 0 & 1 & 2 & 3\\\hline
+$P(X=x)$ & 0.1 & $k$ & 0.4 & 0.2
+\end{tabular}
+\end{center}
+ส่วนเบี่ยงเบนมาตรฐาน $\sigma_x$ เท่ากับข้อใด}
+\choicestwo
+{0.9}
+{0.81}
+{1.7}
+{2.89}
+\qend
+
+%======================== ข้อ 6 ========================
+\qbox{การแจกแจงความน่าจะเป็นของตัวแปรสุ่มในข้อใด\textbf{เป็นการแจกแจงเอกรูปไม่ต่อเนื่อง}}
+\choicesone
+{$X$ คือหมายเลขบนสลากที่หยิบได้ 1 ใบ จากสลากหมายเลข 1 ถึง 10 (หมายเลขละ 1 ใบ)}
+{$X$ คือจำนวนครั้งที่เหรียญขึ้นหัว จากการโยนเหรียญที่เที่ยงตรง 2 ครั้ง}
+{$X$ คือผลบวกแต้มจากการทอดลูกเต๋าที่เที่ยงตรง 2 ลูก}
+{$X$ คือจำนวนลูกบอลสีแดงที่หยิบได้ในข้อ 3}
+\qend
+
+%======================== ข้อ 7 ========================
+\qbox{ตัวแปรสุ่ม $X$ มีการแจกแจงเอกรูปไม่ต่อเนื่อง โดยค่าที่เป็นไปได้ทั้งหมดคือ $2, 4, 6, \dots, 20$\\
+ค่าคาดหมายของ $X$ เท่ากับข้อใด}
+\choicestwo
+{10}
+{10.5}
+{11}
+{22}
+\qend
+
+%======================== ข้อ 8 ========================
+\qbox{กำหนดให้ $X\sim B(5,\,0.4)$ \ $P(X=2)$ เท่ากับข้อใด}
+\choicestwo
+{0.3456}
+{0.2304}
+{0.2592}
+{0.0768}
+\qend
+
+%======================== ข้อ 9 ========================
+\qbox{ข้อสอบปรนัยชุดหนึ่งมี 5 ข้อ แต่ละข้อมี 4 ตัวเลือก และมีคำตอบถูกเพียงตัวเลือกเดียว\\
+ถ้านักเรียนคนหนึ่ง\textbf{เดา}คำตอบทุกข้อ ความน่าจะเป็นที่จะตอบถูก\textbf{อย่างน้อย 4 ข้อ} เท่ากับข้อใด}
+\choicestwo
+{$\dfrac{15}{1024}$}
+{$\dfrac{1}{64}$}
+{$\dfrac{1}{1024}$}
+{$\dfrac{5}{256}$}
+\qend
+
+%======================== ข้อ 10 ========================
+\qbox{โรงงานแห่งหนึ่งพบว่า สินค้าแต่ละชิ้นมีโอกาสชำรุด 0.1 \ สุ่มสินค้ามา 100 ชิ้น\\
+ให้ $X$ คือจำนวนสินค้าที่ชำรุด \ ค่าคาดหมาย $\mu$ และส่วนเบี่ยงเบนมาตรฐาน $\sigma$ ของ $X$ คือข้อใด}
+\choicestwo
+{$\mu=10,\ \sigma=9$}
+{$\mu=90,\ \sigma=3$}
+{$\mu=10,\ \sigma=\sqrt{10}$}
+{$\mu=10,\ \sigma=3$}
+\qend
+
+%======================== กระดาษคำตอบ ========================
+\newpage
+\renewcommand{\sheetpart}{กระดาษคำตอบ}
+{\huge\bfseries กระดาษคำตอบ}\par
+{\color{acc}\rule{\linewidth}{1.5pt}}
+
+ชื่อ--สกุล \hrulefill \quad เลขที่ \underline{\hspace{2cm}}
+
+\medskip
+กาเครื่องหมาย $\times$ ลงในวงกลมของตัวเลือกที่เลือก
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1.05cm,font=\large]
+\foreach \c/\t in {1/ก,2/ข,3/ค,4/ง} \node[font=\large\bfseries] at (\c,0.9) {\t};
+\foreach \i in {1,...,10}{
+  \node[anchor=east] at (0.3,-\i+1) {ข้อ \i};
+  \foreach \c in {1,...,4} \draw[ink!60,thick] (\c,-\i+1) circle (0.28);}
+\end{tikzpicture}
+\end{center}
+
+\medskip
+\begin{tcolorbox}[colback=bluesoft,colframe=blue,boxrule=0pt,leftrule=4pt,arc=2pt,left=10pt,top=5pt,bottom=5pt]
+\textbf{\color{blue}ทำเสร็จแล้ว}\quad ตรวจคำตอบกับตารางเฉลยหน้าถัดไป แล้วอ่านวิธีทำของข้อที่ผิด\\
+ทุกข้อบอกหัวข้อที่ใช้ไว้ เปิดอ่านชีทสรุปหัวข้อนั้นซ้ำได้เลย
+\end{tcolorbox}
+
+%======================== เฉลย ========================
+\newpage
+\renewcommand{\sheetpart}{เฉลย}
+{\huge\bfseries เฉลยและวิธีทำ}\par
+{\color{acc}\rule{\linewidth}{1.5pt}}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}\hline
+\textbf{ข้อ} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\\hline
+\textbf{ตอบ} & \textbf{\color{green}ค} & \textbf{\color{green}ง} & \textbf{\color{green}ง} & \textbf{\color{green}ข} & \textbf{\color{green}ก} & \textbf{\color{green}ก} & \textbf{\color{green}ค} & \textbf{\color{green}ก} & \textbf{\color{green}ข} & \textbf{\color{green}ง}\\\hline
+\end{tabular}
+\end{center}
+
+\begin{center}
+\begin{tabular}{@{}cl@{\qquad}cl@{}}
+\toprule
+\textbf{ข้อ} & \textbf{หัวข้อ (ตามชีทสรุป)} & \textbf{ข้อ} & \textbf{หัวข้อ (ตามชีทสรุป)}\\\midrule
+1 & ชนิดของตัวแปรสุ่ม & 6 & เอกรูป: เป็นหรือไม่เป็น\\
+2 & ค่าที่เป็นไปได้ของ $X$ & 7 & ค่าคาดหมายของเอกรูป\\
+3 & ความน่าจะเป็น $P(X=x)$ & 8 & สูตรทวินามและ $\nCr{n}{r}$\\
+4 & ได้เปรียบ / เสียเปรียบ & 9 & โจทย์ทวินาม\\
+5 & $\mu$ และ $\sigma$ & 10 & $\mu$ และ $\sigma$ ของทวินาม\\\bottomrule
+\end{tabular}
+\end{center}
+
+%---------- ข้อ 1 ----------
+\begin{sol}{1}{ค}
+\topic{ชนิดของตัวแปรสุ่ม}
+\step{1}{ถามทีละตัวเลือกว่า ค่าได้มาจากการ``นับ'' หรือการ``วัด''}
+\step{2}{จำนวนนักเรียน, จำนวนครั้ง, ผลบวกแต้ม \;$\Rightarrow$\; นับได้ เป็นค่าทีละค่า}
+\step{3}{เวลาวิ่ง \;$\Rightarrow$\; ต้องวัด และเป็นทศนิยมได้ทุกค่า เช่น 12.34 วินาที \;$\Rightarrow$\; \textbf{ต่อเนื่อง}}
+\why{ก, ข, ง เป็นการนับ จึงเป็นตัวแปรสุ่ม\textbf{ไม่ต่อเนื่อง}\\
+ข้อ ข ค่าเป็น $\{1,2,3,\dots\}$ มีไม่จำกัด แต่ยังนับเรียงทีละค่าได้ จึงยังเป็นแบบไม่ต่อเนื่อง}
+\end{sol}
+
+%---------- ข้อ 2 ----------
+\begin{sol}{2}{ง}
+\topic{ค่าที่เป็นไปได้ของ $X$}
+\step{1}{ค่าน้อยที่สุด: ถ้าแต้มเท่ากัน เช่น (3, 3) ผลต่าง $=0$}
+\step{2}{ค่ามากที่สุด: (6, 1) ผลต่าง $=6-1=5$}
+\step{3}{ค่าตรงกลาง 1, 2, 3, 4 เกิดได้ทั้งหมด เช่น (2,1), (3,1), (4,1), (5,1)}
+\why{ก ลืมกรณีแต้มเท่ากัน ($X=0$) \quad ข ผลต่าง 6 เกิดไม่ได้ เพราะแต้มสูงสุดคือ 6 และต่ำสุดคือ 1\\
+ค คือค่าของ\textbf{ผลบวก} ไม่ใช่ผลต่าง}
+\end{sol}
+
+%---------- ข้อ 3 ----------
+\begin{sol}{3}{ง}
+\topic{ความน่าจะเป็น $P(X=x)$ (ใช้การจัดหมู่ช่วยนับ)}
+\step{1}{จำนวนวิธีหยิบ 2 ลูกจาก 5 ลูก \quad $\nCr52=\dfrac{5\times4}{2\times1}=10$ วิธี}
+\step{2}{$X=1$ คือ ได้แดง 1 ลูก และขาว 1 ลูก}
+\[
+\text{จำนวนวิธี}=\nCr31\times\nCr21=3\times2=6
+\]
+\step{3}{$P(X=1)=\dfrac{6}{10}=\dfrac35$}
+\why{ก $\frac{1}{10}$ คือ $P(X=0)$ (ได้ขาวทั้ง 2 ลูก) \quad ข $\frac{3}{10}$ คือ $P(X=2)$ (ได้แดงทั้ง 2 ลูก)\\
+เช็ก: $\frac1{10}+\frac6{10}+\frac3{10}=1$ ถูกต้อง}
+\end{sol}
+
+%---------- ข้อ 4 ----------
+\begin{sol}{4}{ข}
+\topic{ค่าคาดหมาย: ได้เปรียบหรือเสียเปรียบ}
+\step{1}{แยกกรณีและหาเงินสุทธิ (เงินที่ได้รับ $-$ ค่าเล่น 25 บาท)}
+\begin{center}
+\begin{tabular}{lccc}\toprule
+กรณี & ได้รับ & เงินสุทธิ & โอกาส\\\midrule
+ได้แต้ม 6 & 90 & $+65$ & $\frac16$\\
+ได้แต้ม 5 & 30 & $+5$ & $\frac16$\\
+ได้แต้ม 1--4 & 0 & $-25$ & $\frac46$\\\bottomrule
+\end{tabular}
+\end{center}
+\step{2}{คูณแล้วบวก}
+\[
+\mu=65\left(\tfrac16\right)+5\left(\tfrac16\right)+(-25)\left(\tfrac46\right)=\frac{65+5-100}{6}=\frac{-30}{6}=-5
+\]
+\step{3}{$\mu<0$ \;$\Rightarrow$\; \textbf{เสียเปรียบ} เฉลี่ยครั้งละ 5 บาท}
+\textbf{ทางลัด:} ค่าเฉลี่ยเงินที่ได้รับ $=\dfrac{90+30}{6}=20$ บาท \ แล้ว $20-25=-5$ บาท
+\why{ก ได้เครื่องหมายผิด \quad ค จะเป็นยุติธรรมเมื่อค่าเล่นเท่ากับ 20 บาทพอดี\\
+ง คือค่าเฉลี่ยเงินที่ได้รับ (20 บาท) ซึ่งยังไม่ได้หักค่าเล่น}
+\end{sol}
+
+%---------- ข้อ 5 ----------
+\begin{sol}{5}{ก}
+\topic{$\mu$ และ $\sigma$}
+\step{1}{หา $k$ จากผลรวมความน่าจะเป็น $=1$ \quad $0.1+k+0.4+0.2=1$ \;$\Rightarrow$\; $k=0.3$}
+\step{2}{ทำตาราง 4 คอลัมน์}
+\begin{center}
+\begin{tabular}{cccc}\toprule
+$x$ & $P$ & $x\cdot P$ & $x^2\cdot P$\\\midrule
+0 & 0.1 & 0 & 0\\
+1 & 0.3 & 0.3 & 0.3\\
+2 & 0.4 & 0.8 & 1.6\\
+3 & 0.2 & 0.6 & 1.8\\\midrule
+\textbf{รวม} & 1 & \textbf{1.7} & \textbf{3.7}\\\bottomrule
+\end{tabular}
+\end{center}
+\step{3}{$\mu=1.7$ \quad และ \quad $\sigma^2=3.7-(1.7)^2=3.7-2.89=0.81$}
+\step{4}{$\sigma=\sqrt{0.81}=0.9$}
+\why{ข 0.81 คือความแปรปรวน $\sigma^2$ (ลืมถอดราก) \quad ค 1.7 คือ $\mu$ \quad ง 2.89 คือ $\mu^2$}
+\end{sol}
+
+%---------- ข้อ 6 ----------
+\begin{sol}{6}{ก}
+\topic{การแจกแจงเอกรูป: เป็นหรือไม่เป็น}
+\step{1}{ข้อ ก: สลาก 10 ใบ หมายเลขไม่ซ้ำกัน \;$\Rightarrow$\; $P(X=x)=\frac1{10}$ ทุกค่า \;$\Rightarrow$\; \textbf{เป็น}เอกรูป}
+\step{2}{ข้อ ข: $P(X=0)=\frac14,\ P(X=1)=\frac12,\ P(X=2)=\frac14$ \ ไม่เท่ากัน}
+\step{3}{ข้อ ค: ผลบวก 7 เกิดได้ 6 แบบ แต่ผลบวก 2 เกิดได้ 1 แบบ \ ไม่เท่ากัน}
+\step{4}{ข้อ ง: จากข้อ 3 ได้ $\frac1{10},\frac6{10},\frac3{10}$ \ ไม่เท่ากัน}
+\why{ข, ค, ง เป็น ``จำนวนครั้ง'' หรือ ``ผลรวม'' ซึ่งค่าตรงกลางเกิดได้หลายแบบ จึงไม่เป็นเอกรูป}
+\end{sol}
+
+%---------- ข้อ 7 ----------
+\begin{sol}{7}{ค}
+\topic{ค่าคาดหมายของการแจกแจงเอกรูป}
+\step{1}{ค่าเรียงห่างเท่ากัน (ทีละ 2) ใช้ทางลัด $\mu=\dfrac{\text{ค่าแรก}+\text{ค่าสุดท้าย}}{2}$}
+\step{2}{$\mu=\dfrac{2+20}{2}=11$}
+\textbf{เช็กอีกวิธี:} มีทั้งหมด 10 ค่า ผลรวม $2+4+\dots+20=110$ \ ดังนั้น $\mu=\dfrac{110}{10}=11$
+\why{ก 10 คือจำนวนค่า ไม่ใช่ค่าเฉลี่ย \quad ข 10.5 เกิดจากหาค่ากลางของ $1,2,\dots,20$\\
+ง 22 คือผลบวกของค่าแรกกับค่าสุดท้าย ยังไม่ได้หารด้วย 2}
+\end{sol}
+
+%---------- ข้อ 8 ----------
+\begin{sol}{8}{ก}
+\topic{สูตรทวินามและการจัดหมู่}
+\step{1}{$n=5$, \ $p=0.4$, \ $1-p=0.6$, \ $x=2$}
+\step{2}{แทนสูตร}
+\[
+P(X=2)=\nCr52(0.4)^2(0.6)^3=10\times0.16\times0.216=0.3456
+\]
+\why{ข 0.2304 คือ $P(X=3)$ (สลับเลขชี้กำลังของ $0.4$ กับ $0.6$)\\
+ค 0.2592 คือ $P(X=1)$ \quad ง 0.0768 คือ $P(X=4)$}
+\end{sol}
+
+%---------- ข้อ 9 ----------
+\begin{sol}{9}{ข}
+\topic{โจทย์ทวินาม (``อย่างน้อย'')}
+\step{1}{เดาแต่ละข้อไม่มีผลต่อกัน, ถูกหรือผิด, โอกาสถูก $\frac14$ ทุกข้อ \;$\Rightarrow$\; $X\sim B(5,\tfrac14)$}
+\step{2}{``อย่างน้อย 4 ข้อ'' คือ $x=4$ และ $x=5$}
+\[
+P(X=4)=\nCr54\left(\tfrac14\right)^4\left(\tfrac34\right)=\frac{5\times3}{1024}=\frac{15}{1024}
+\]
+\[
+P(X=5)=\left(\tfrac14\right)^5=\frac{1}{1024}
+\]
+\step{3}{บวกกัน \quad $\dfrac{15}{1024}+\dfrac{1}{1024}=\dfrac{16}{1024}=\dfrac{1}{64}$}
+\why{ก คิดแค่ $X=4$ ลืมบวก $X=5$ \quad ค คิดแค่ $X=5$\\
+ง $\frac{5}{256}$ เกิดจากลืมคูณโอกาสตอบผิด $\left(\frac34\right)$ ใน $P(X=4)$}
+\end{sol}
+
+%---------- ข้อ 10 ----------
+\begin{sol}{10}{ง}
+\topic{$\mu$ และ $\sigma$ ของทวินาม}
+\step{1}{$X\sim B(100,\,0.1)$ \;$\Rightarrow$\; $n=100$, \ $p=0.1$, \ $1-p=0.9$}
+\step{2}{$\mu=np=100(0.1)=10$}
+\step{3}{$\sigma^2=np(1-p)=100(0.1)(0.9)=9$ \quad ดังนั้น \quad $\sigma=\sqrt9=3$}
+\why{ก ตอบ $\sigma^2=9$ แทน $\sigma$ (ลืมถอดราก) \quad ข ใช้ $p=0.9$ คิด $\mu$ (นับสินค้าดีแทนสินค้าชำรุด)\\
+ค ลืมคูณ $(1-p)$}
+\end{sol}
+
+\vfill
+{\small\color{gray1}ข้อสอบชุดนี้แต่งขึ้นใหม่ตามหัวข้อกลางภาค 10 หัวข้อ \ คำตอบทุกข้อตรวจด้วยโปรแกรมแล้ว}
+\end{document}
