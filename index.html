@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น</title>
+<meta name="description" content="ชีทสรุปและแนวข้อสอบกลางภาค เรื่องตัวแปรสุ่มและการแจกแจงความน่าจะเป็น พร้อมเฉลยละเอียด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#141110,#f3ece8);--mute:light-dark(#5b5552,#b7aca6);--acc:light-dark(#d9361a,#ff6a45);--line:light-dark(#e3ddd9,#3a2d28);--box:light-dark(#f7f5f3,#1c1512)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Thai",Thonburi,system-ui,sans-serif}
+h1,h2{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;line-height:1.2;margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+header{background:var(--acc);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:44px}
+@media(max-width:720px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+.tag{display:inline-block;background:#fff;color:var(--acc);font-weight:600;border-radius:99px;padding:2px 14px;font-size:14px}
+header h1{font-size:clamp(32px,5.5vw,48px);margin:12px 0 10px}
+header svg{width:100%;height:auto}
+main{padding-block:32px 48px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media(max-width:720px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{display:block;border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:inherit;transition:border-color .15s}
+.card:hover,.card:focus-visible{border-color:var(--acc);outline:none}
+.card h2{font-size:24px;margin-bottom:6px}
+.card .go{color:var(--acc);font-weight:600;margin-top:10px;display:block}
+h3{font-size:18px;margin:34px 0 10px}
+.files{display:grid;gap:8px}
+.files a{display:flex;justify-content:space-between;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;color:var(--ink);text-decoration:none;min-height:44px;align-items:center}
+.files a:hover{border-color:var(--acc)}
+.files span{color:var(--mute);font-size:14px}
+ol{padding-left:1.3em}
+footer{color:var(--mute);font-size:14px;padding-bottom:40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div>
+<span class="tag">กลางภาค · เลือกตอบ 10 ข้อ</span>
+<h1>ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น</h1>
+<p>อ่านชีทสรุป 10 หัวข้อ แล้วลองทำข้อสอบ 10 ข้อ ตรวจคะแนนและดูเฉลยละเอียดได้ทันที</p>
+</div>
+<svg viewBox="0 0 400 230" role="img" aria-label="กราฟแท่งการแจกแจงทวินาม B(6, 0.5)">
+<g fill="#fff">
+<rect x="20" y="198" width="40" height="7" rx="3" opacity=".55"/>
+<rect x="74" y="163" width="40" height="42" rx="3" opacity=".55"/>
+<rect x="128" y="100" width="40" height="105" rx="3" opacity=".55"/>
+<rect x="182" y="65" width="40" height="140" rx="3"/>
+<rect x="236" y="100" width="40" height="105" rx="3"/>
+<rect x="290" y="163" width="40" height="42" rx="3"/>
+<rect x="344" y="198" width="40" height="7" rx="3"/>
+</g>
+<line x1="10" y1="206" x2="394" y2="206" stroke="#fff" stroke-width="2"/>
+<g fill="#fff" font-size="14" text-anchor="middle" font-family="IBM Plex Sans Thai, sans-serif">
+<text x="40" y="224">0</text><text x="94" y="224">1</text><text x="148" y="224">2</text><text x="202" y="224">3</text><text x="256" y="224">4</text><text x="310" y="224">5</text><text x="364" y="224">6</text>
+<text x="283" y="40" font-size="15">P(X ≥ 3) = 21/32</text>
+</g>
+</svg>
+</div></header>
+
+<main class="wrap">
+<div class="cards">
+<a class="card" href="sheet.html">
+<h2>ชีทสรุป</h2>
+<p>สูตร วิธีคิดทีละขั้น รูป ตาราง กราฟ และตัวอย่างจากชีทพร้อมเฉลย เรียงตาม 10 หัวข้อที่ออกสอบ</p>
+<span class="go">อ่านชีทสรุป →</span>
+</a>
+<a class="card" href="exam.html">
+<h2>ข้อสอบออนไลน์</h2>
+<p>เลือกตอบ 10 ข้อ จับเวลา 30 นาที กดส่งแล้วรู้คะแนนทันที พร้อมวิธีทำ และเหตุผลว่าตัวเลือกอื่นผิดเพราะอะไร</p>
+<span class="go">เริ่มทำข้อสอบ →</span>
+</a>
+</div>
+
+<h3>ไฟล์สำหรับพิมพ์ (PDF)</h3>
+<div class="files">
+<a href="pdf/summary-sheet.pdf">ชีทสรุปฉบับอ่านง่าย <span>PDF · 31 หน้า</span></a>
+<a href="pdf/practice-exam.pdf">แนวข้อสอบ + กระดาษคำตอบ + เฉลย <span>PDF · 11 หน้า</span></a>
+</div>
+
+<h3>ไฟล์ต้นฉบับ LaTeX</h3>
+<div class="files">
+<a href="latex/random-variable-sheet.tex">random-variable-sheet.tex <span>ชีทสรุป</span></a>
+<a href="latex/practice-exam.tex">practice-exam.tex <span>แนวข้อสอบ</span></a>
+</div>
+<p style="color:var(--mute);font-size:15px">คอมไพล์ใน Overleaf ด้วย XeLaTeX (Menu → Compiler → XeLaTeX)</p>
+</main>
+<footer><div class="wrap">สรุปจากชีท “ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น” หน้า 1–17 · ข้อสอบแต่งขึ้นใหม่ตามหัวข้อกลางภาค</div></footer>
+</body>
+</html>

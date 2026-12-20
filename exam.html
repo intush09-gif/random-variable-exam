@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แนวข้อสอบ: ตัวแปรสุ่มและการแจกแจง</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#141110,#f3ece8);--mute:light-dark(#5b5552,#b7aca6);--acc:light-dark(#d9361a,#ff6a45);--soft:light-dark(#fff1ec,#2a1712);--line:light-dark(#e3ddd9,#3a2d28);--box:light-dark(#f7f5f3,#1c1512);--ok:light-dark(#2e7d4f,#5fcf8d);--oksoft:light-dark(#e9f5ee,#14281c);--bad:light-dark(#b3261e,#ff7b72);--badsoft:light-dark(#fdecea,#2c1412)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Thai",Thonburi,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;line-height:1.25;margin:0}
+a{color:var(--acc)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+header{background:var(--acc);color:#fff}
+header .wrap{padding-block:26px 30px}
+header a{color:#fff;font-size:15px}
+header h1{font-size:clamp(28px,5vw,40px);margin:8px 0 6px}
+header p{margin:0;font-size:16px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;padding-block:10px;flex-wrap:wrap}
+.prog{flex:1;min-width:160px;height:8px;background:var(--box);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
+#timer{font-variant-numeric:tabular-nums;font-weight:600}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--box);color:var(--ink);padding:10px 18px;min-height:44px}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+button:focus-visible,label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.q{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:18px 0}
+.q h2{font-size:18px;font-weight:600;font-family:inherit;margin-bottom:10px}
+.q h2 b{color:var(--acc);margin-right:6px}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:560px){.opts.two{grid-template-columns:minmax(0,1fr)}}
+label.o{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;cursor:pointer;min-height:48px}
+label.o:hover{border-color:var(--acc)}
+label.o input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+label.o .k{font-weight:600;flex:none}
+label.o.right{border-color:var(--ok);background:var(--oksoft)}
+label.o.wrong{border-color:var(--bad);background:var(--badsoft)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.92em;line-height:1.15;margin:0 2px}
+.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:1.5px solid currentColor}
+var{font-style:italic;font-family:"Times New Roman",serif;font-size:1.05em}
+table{border-collapse:collapse;margin:8px 0}
+td,th{border:1px solid var(--line);padding:4px 12px;text-align:center}
+th{background:var(--box);font-weight:600}
+.scroll{overflow-x:auto}
+.sol{display:none;margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.done .sol{display:block}
+.verdict{font-weight:700;margin-bottom:6px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.topic{color:var(--mute);font-size:14px}
+.step{margin:4px 0}.step b{color:var(--acc);margin-right:6px}
+.eq{background:var(--soft);border-radius:8px;padding:8px 12px;margin:6px 0;overflow-x:auto}
+.why{background:var(--badsoft);border-left:4px solid var(--bad);border-radius:6px;padding:8px 12px;margin-top:8px;font-size:15.5px}
+.why b{color:var(--bad)}
+#result{display:none;border-radius:14px;background:var(--box);padding:20px;margin:20px 0;text-align:center}
+#result .big{font:700 52px/1 Anuphan,sans-serif;color:var(--acc)}
+#result .grid{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:14px 0}
+#result .grid a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:10px;color:#fff;text-decoration:none;font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:24px 0 40px}
+footer{color:var(--mute);font-size:14px;padding:10px 0 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a href="index.html">← หน้าแรก</a> · <a href="sheet.html">ชีทสรุป</a>
+<h1>แนวข้อสอบกลางภาค: ตัวแปรสุ่มและการแจกแจง</h1>
+<p>เลือกตอบ 10 ข้อ · ข้อละ 1 คะแนน · เวลา 30 นาที · ตอบครบแล้วกด "ส่งคำตอบ" เพื่อดูคะแนนและเฉลยทีละข้อ</p>
+</div></header>
+
+<div class="bar"><div class="wrap">
+<span id="count">ตอบแล้ว 0/10</span>
+<div class="prog" aria-hidden="true"><i id="progbar"></i></div>
+<span id="timer">30:00</span>
+</div></div>
+
+<main class="wrap">
+<div id="result" aria-live="polite"></div>
+<form id="exam"></form>
+<div class="actions">
+<button class="main" id="submit" type="button">ส่งคำตอบ</button>
+<button id="reset" type="button">เริ่มทำใหม่</button>
+</div>
+</main>
+<footer><div class="wrap">ข้อสอบชุดนี้แต่งขึ้นใหม่ตามหัวข้อกลางภาค 10 หัวข้อ คำตอบทุกข้อตรวจด้วยโปรแกรมแล้ว</div></footer>
+
+<script>
+{
+const f=(a,b)=>`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+const v=t=>`<var>${t}</var>`;
+const X=v('X'),x=v('x'),mu='μ',sg='σ';
+const K=['ก','ข','ค','ง'];
+const Q=[
+{topic:'ชนิดของตัวแปรสุ่ม',q:'ข้อใดเป็น<b>ตัวแปรสุ่มต่อเนื่อง</b>',
+ o:['จำนวนนักเรียนที่มาสายในหนึ่งวัน','จำนวนครั้งที่ต้องโยนเหรียญจนกว่าจะขึ้นหัว','เวลาที่นักกีฬาคนหนึ่งใช้วิ่งระยะทาง 100 เมตร','ผลบวกแต้มจากการทอดลูกเต๋า 3 ลูกพร้อมกัน'],a:2,
+ s:['ถามทีละตัวเลือกว่า ค่าได้มาจากการ “นับ” หรือการ “วัด”','จำนวนนักเรียน, จำนวนครั้ง, ผลบวกแต้ม → นับได้ เป็นค่าทีละค่า','เวลาวิ่ง → ต้องวัด และเป็นทศนิยมได้ทุกค่า เช่น 12.34 วินาที → <b>ต่อเนื่อง</b>'],
+ w:'ก, ข, ง เป็นการนับ จึงเป็นตัวแปรสุ่ม<b>ไม่ต่อเนื่อง</b> · ข้อ ข ค่าเป็น {1, 2, 3, …} มีไม่จำกัด แต่ยังนับเรียงทีละค่าได้ จึงยังเป็นแบบไม่ต่อเนื่อง'},
+{topic:'ค่าที่เป็นไปได้ของ X',q:`ทอดลูกเต๋าที่เที่ยงตรง 2 ลูกพร้อมกัน 1 ครั้ง ให้ ${X} คือ<b>ผลต่าง</b>ของแต้มบนลูกเต๋าทั้งสอง (นำแต้มที่มากกว่าลบด้วยแต้มที่น้อยกว่า) เซตของค่าที่เป็นไปได้ทั้งหมดของ ${X} คือข้อใด`,
+ o:['{1, 2, 3, 4, 5}','{0, 1, 2, 3, 4, 5, 6}','{2, 3, 4, …, 12}','{0, 1, 2, 3, 4, 5}'],a:3,two:1,
+ s:['ค่าน้อยที่สุด: ถ้าแต้มเท่ากัน เช่น (3, 3) ผลต่าง = 0','ค่ามากที่สุด: (6, 1) ผลต่าง = 6 − 1 = 5','ค่าตรงกลาง 1, 2, 3, 4 เกิดได้ทั้งหมด เช่น (2,1), (3,1), (4,1), (5,1)'],
+ w:'ก ลืมกรณีแต้มเท่ากัน (X = 0) · ข ผลต่าง 6 เกิดไม่ได้ เพราะแต้มสูงสุดคือ 6 และต่ำสุดคือ 1 · ค คือค่าของ<b>ผลบวก</b> ไม่ใช่ผลต่าง'},
+{topic:'ความน่าจะเป็น P(X = x)',q:`กล่องใบหนึ่งมีลูกบอลสีแดง 3 ลูก และสีขาว 2 ลูก สุ่มหยิบลูกบอล 2 ลูกพร้อมกัน ให้ ${X} คือจำนวนลูกบอลสีแดงที่หยิบได้ P(${X} = 1) เท่ากับข้อใด`,
+ o:[f(1,10),f(3,10),f(2,5),f(3,5)],a:3,two:1,
+ s:[`จำนวนวิธีหยิบ 2 ลูกจาก 5 ลูก = ${f('5 × 4','2 × 1')} = 10 วิธี`,`${X} = 1 คือ ได้แดง 1 ลูก และขาว 1 ลูก`,`<div class="eq">จำนวนวิธี = (เลือกแดง 1 จาก 3) × (เลือกขาว 1 จาก 2) = 3 × 2 = 6</div>`,`P(${X} = 1) = ${f(6,10)} = ${f(3,5)}`],
+ w:`ก ${f(1,10)} คือ P(X = 0) (ได้ขาวทั้ง 2 ลูก) · ข ${f(3,10)} คือ P(X = 2) (ได้แดงทั้ง 2 ลูก) · เช็ก: ${f(1,10)} + ${f(6,10)} + ${f(3,10)} = 1 ถูกต้อง`},
+{topic:'ค่าคาดหมาย: ได้เปรียบหรือเสียเปรียบ',q:'เกมทอดลูกเต๋า 1 ลูก ผู้เล่นต้องจ่ายค่าเล่นครั้งละ 25 บาท ถ้าได้แต้ม 6 จะได้รับเงิน 90 บาท ถ้าได้แต้ม 5 จะได้รับเงิน 30 บาท ถ้าได้แต้มอื่นจะไม่ได้รับเงิน ถ้าเล่นเกมนี้หลาย ๆ ครั้ง ข้อใดถูกต้อง',
+ o:['ผู้เล่นได้เปรียบ โดยเฉลี่ยได้เงินครั้งละ 5 บาท','ผู้เล่นเสียเปรียบ โดยเฉลี่ยเสียเงินครั้งละ 5 บาท','เกมนี้ยุติธรรม','ผู้เล่นเสียเปรียบ โดยเฉลี่ยเสียเงินครั้งละ 20 บาท'],a:1,
+ s:[`แยกกรณีและหาเงินสุทธิ (เงินที่ได้รับ − ค่าเล่น 25 บาท)<div class="scroll"><table><tr><th>กรณี</th><th>ได้รับ</th><th>เงินสุทธิ</th><th>โอกาส</th></tr><tr><td>ได้แต้ม 6</td><td>90</td><td>+65</td><td>${f(1,6)}</td></tr><tr><td>ได้แต้ม 5</td><td>30</td><td>+5</td><td>${f(1,6)}</td></tr><tr><td>ได้แต้ม 1–4</td><td>0</td><td>−25</td><td>${f(4,6)}</td></tr></table></div>`,
+   `คูณแล้วบวก<div class="eq">${mu} = 65(${f(1,6)}) + 5(${f(1,6)}) + (−25)(${f(4,6)}) = ${f('65 + 5 − 100',6)} = ${f('−30',6)} = −5</div>`,
+   `${mu} &lt; 0 → <b>เสียเปรียบ</b> เฉลี่ยครั้งละ 5 บาท`,`<b>ทางลัด:</b> ค่าเฉลี่ยเงินที่ได้รับ = ${f('90 + 30',6)} = 20 บาท แล้ว 20 − 25 = −5 บาท`],
+ w:'ก ได้เครื่องหมายผิด · ค จะเป็นยุติธรรมเมื่อค่าเล่นเท่ากับ 20 บาทพอดี · ง คือค่าเฉลี่ยเงินที่ได้รับ (20 บาท) ซึ่งยังไม่ได้หักค่าเล่น'},
+{topic:'μ และ σ',q:`กำหนดการแจกแจงความน่าจะเป็นของตัวแปรสุ่ม ${X} ดังตาราง<div class="scroll"><table><tr><th>${x}</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>P(${X} = ${x})</th><td>0.1</td><td>${v('k')}</td><td>0.4</td><td>0.2</td></tr></table></div>ส่วนเบี่ยงเบนมาตรฐาน ${sg}<sub>x</sub> เท่ากับข้อใด`,
+ o:['0.9','0.81','1.7','2.89'],a:0,two:1,
+ s:[`หา ${v('k')} จากผลรวมความน่าจะเป็น = 1: 0.1 + ${v('k')} + 0.4 + 0.2 = 1 → ${v('k')} = 0.3`,
+   `ทำตาราง 4 คอลัมน์<div class="scroll"><table><tr><th>${x}</th><th>P</th><th>${x}·P</th><th>${x}²·P</th></tr><tr><td>0</td><td>0.1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0.3</td><td>0.3</td><td>0.3</td></tr><tr><td>2</td><td>0.4</td><td>0.8</td><td>1.6</td></tr><tr><td>3</td><td>0.2</td><td>0.6</td><td>1.8</td></tr><tr><th>รวม</th><th>1</th><th>1.7</th><th>3.7</th></tr></table></div>`,
+   `${mu} = 1.7 และ ${sg}² = 3.7 − (1.7)² = 3.7 − 2.89 = 0.81`,`${sg} = √0.81 = 0.9`],
+ w:`ข 0.81 คือความแปรปรวน ${sg}² (ลืมถอดราก) · ค 1.7 คือ ${mu} · ง 2.89 คือ ${mu}²`},
+{topic:'การแจกแจงเอกรูป: เป็นหรือไม่เป็น',q:'การแจกแจงความน่าจะเป็นของตัวแปรสุ่มในข้อใด<b>เป็นการแจกแจงเอกรูปไม่ต่อเนื่อง</b>',
+ o:[`${X} คือหมายเลขบนสลากที่หยิบได้ 1 ใบ จากสลากหมายเลข 1 ถึง 10 (หมายเลขละ 1 ใบ)`,`${X} คือจำนวนครั้งที่เหรียญขึ้นหัว จากการโยนเหรียญที่เที่ยงตรง 2 ครั้ง`,`${X} คือผลบวกแต้มจากการทอดลูกเต๋าที่เที่ยงตรง 2 ลูก`,`${X} คือจำนวนลูกบอลสีแดงที่หยิบได้ในข้อ 3`],a:0,
+ s:[`ข้อ ก: สลาก 10 ใบ หมายเลขไม่ซ้ำกัน → P(X = x) = ${f(1,10)} ทุกค่า → <b>เป็น</b>เอกรูป`,`ข้อ ข: P(X = 0) = ${f(1,4)}, P(X = 1) = ${f(1,2)}, P(X = 2) = ${f(1,4)} ไม่เท่ากัน`,'ข้อ ค: ผลบวก 7 เกิดได้ 6 แบบ แต่ผลบวก 2 เกิดได้ 1 แบบ ไม่เท่ากัน',`ข้อ ง: จากข้อ 3 ได้ ${f(1,10)}, ${f(6,10)}, ${f(3,10)} ไม่เท่ากัน`],
+ w:'ข, ค, ง เป็น “จำนวนครั้ง” หรือ “ผลรวม” ซึ่งค่าตรงกลางเกิดได้หลายแบบ จึงไม่เป็นเอกรูป'},
+{topic:'ค่าคาดหมายของการแจกแจงเอกรูป',q:`ตัวแปรสุ่ม ${X} มีการแจกแจงเอกรูปไม่ต่อเนื่อง โดยค่าที่เป็นไปได้ทั้งหมดคือ 2, 4, 6, …, 20 ค่าคาดหมายของ ${X} เท่ากับข้อใด`,
+ o:['10','10.5','11','22'],a:2,two:1,
+ s:[`ค่าเรียงห่างเท่ากัน (ทีละ 2) ใช้ทางลัด ${mu} = ${f('ค่าแรก + ค่าสุดท้าย',2)}`,`${mu} = ${f('2 + 20',2)} = 11`,`<b>เช็กอีกวิธี:</b> มีทั้งหมด 10 ค่า ผลรวม 2 + 4 + … + 20 = 110 ดังนั้น ${mu} = ${f(110,10)} = 11`],
+ w:'ก 10 คือจำนวนค่า ไม่ใช่ค่าเฉลี่ย · ข 10.5 เกิดจากหาค่ากลางของ 1, 2, …, 20 · ง 22 คือผลบวกของค่าแรกกับค่าสุดท้าย ยังไม่ได้หารด้วย 2'},
+{topic:'สูตรทวินามและการจัดหมู่',q:`กำหนดให้ ${X} ~ B(5, 0.4) P(${X} = 2) เท่ากับข้อใด`,
+ o:['0.3456','0.2304','0.2592','0.0768'],a:0,two:1,
+ s:[`${v('n')} = 5, ${v('p')} = 0.4, 1 − ${v('p')} = 0.6, ${x} = 2`,`แทนสูตร<div class="eq">P(X = 2) = C(5, 2) × (0.4)² × (0.6)³ = 10 × 0.16 × 0.216 = 0.3456</div>`,`C(5, 2) = ${f('5 × 4','2 × 1')} = 10`],
+ w:'ข 0.2304 คือ P(X = 3) (สลับเลขชี้กำลังของ 0.4 กับ 0.6) · ค 0.2592 คือ P(X = 1) · ง 0.0768 คือ P(X = 4)'},
+{topic:'โจทย์ทวินาม (“อย่างน้อย”)',q:'ข้อสอบปรนัยชุดหนึ่งมี 5 ข้อ แต่ละข้อมี 4 ตัวเลือก และมีคำตอบถูกเพียงตัวเลือกเดียว ถ้านักเรียนคนหนึ่ง<b>เดา</b>คำตอบทุกข้อ ความน่าจะเป็นที่จะตอบถูก<b>อย่างน้อย 4 ข้อ</b> เท่ากับข้อใด',
+ o:[f(15,1024),f(1,64),f(1,1024),f(5,256)],a:1,two:1,
+ s:[`เดาแต่ละข้อไม่มีผลต่อกัน, ถูกหรือผิด, โอกาสถูก ${f(1,4)} ทุกข้อ → X ~ B(5, ${f(1,4)})`,'“อย่างน้อย 4 ข้อ” คือ x = 4 และ x = 5',
+   `<div class="eq">P(X = 4) = C(5, 4)(${f(1,4)})⁴(${f(3,4)}) = ${f('5 × 3',1024)} = ${f(15,1024)}</div><div class="eq">P(X = 5) = (${f(1,4)})⁵ = ${f(1,1024)}</div>`,
+   `บวกกัน: ${f(15,1024)} + ${f(1,1024)} = ${f(16,1024)} = ${f(1,64)}`],
+ w:`ก คิดแค่ X = 4 ลืมบวก X = 5 · ค คิดแค่ X = 5 · ง ${f(5,256)} เกิดจากลืมคูณโอกาสตอบผิด (${f(3,4)}) ใน P(X = 4)`},
+{topic:'μ และ σ ของทวินาม',q:`โรงงานแห่งหนึ่งพบว่า สินค้าแต่ละชิ้นมีโอกาสชำรุด 0.1 สุ่มสินค้ามา 100 ชิ้น ให้ ${X} คือจำนวนสินค้าที่ชำรุด ค่าคาดหมาย ${mu} และส่วนเบี่ยงเบนมาตรฐาน ${sg} ของ ${X} คือข้อใด`,
+ o:[`${mu} = 10, ${sg} = 9`,`${mu} = 90, ${sg} = 3`,`${mu} = 10, ${sg} = √10`,`${mu} = 10, ${sg} = 3`],a:3,two:1,
+ s:[`X ~ B(100, 0.1) → ${v('n')} = 100, ${v('p')} = 0.1, 1 − ${v('p')} = 0.9`,`${mu} = ${v('np')} = 100(0.1) = 10`,`${sg}² = ${v('np')}(1 − ${v('p')}) = 100(0.1)(0.9) = 9 ดังนั้น ${sg} = √9 = 3`],
+ w:`ก ตอบ ${sg}² = 9 แทน ${sg} (ลืมถอดราก) · ข ใช้ p = 0.9 คิด ${mu} (นับสินค้าดีแทนสินค้าชำรุด) · ค ลืมคูณ (1 − p)`}
+];
+
+const form=document.getElementById('exam'),KEY='rv-exam-v1';
+form.innerHTML=Q.map((q,i)=>`<section class="q" id="q${i+1}"><h2><b>ข้อ ${i+1}.</b>${q.q}</h2>
+<div class="opts${q.two?' two':''}" role="radiogroup" aria-label="ตัวเลือกข้อ ${i+1}">${q.o.map((o,j)=>`<label class="o"><input type="radio" name="q${i}" id="q${i}_${j}" value="${j}"><span class="k">${K[j]}.</span><span>${o}</span></label>`).join('')}</div>
+<div class="sol"><div class="verdict"></div><div class="topic">หัวข้อ: ${q.topic}</div>${q.s.map((s,k)=>`<div class="step"><b>ขั้นที่ ${k+1}</b>${s}</div>`).join('')}<div class="why"><b>ตัวเลือกอื่นผิดเพราะ</b><br>${q.w}</div></div></section>`).join('');
+
+let state={ans:{},start:Date.now(),done:false};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.ans)state=s}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const answered=()=>Object.keys(state.ans).length;
+function upd(){document.getElementById('count').textContent=`ตอบแล้ว ${answered()}/10`;document.getElementById('progbar').style.width=answered()*10+'%'}
+Object.entries(state.ans).forEach(([i,j])=>{const el=document.getElementById(`q${i}_${j}`);if(el)el.checked=true});
+form.addEventListener('change',e=>{if(state.done)return;const i=e.target.name.slice(1);state.ans[i]=+e.target.value;save();upd()});
+
+const T=30*60*1000,tEl=document.getElementById('timer');
+function tick(){if(state.done){tEl.textContent='ส่งแล้ว';return}const left=Math.max(0,T-(Date.now()-state.start));const m=Math.floor(left/60000),s=Math.floor(left%60000/1000);tEl.textContent=`เหลือ ${m}:${String(s).padStart(2,'0')}`;if(left===0)tEl.textContent='หมดเวลา (ยังส่งได้)'}
+setInterval(tick,1000);
+
+function grade(){
+  state.done=true;save();let sc=0;
+  Q.forEach((q,i)=>{const sec=document.getElementById('q'+(i+1)),me=state.ans[i],ok=me===q.a;if(ok)sc++;
+    sec.classList.add('done');sec.querySelectorAll('input').forEach(n=>n.disabled=true);
+    sec.querySelectorAll('label.o').forEach((l,j)=>{if(j===q.a)l.classList.add('right');else if(j===me)l.classList.add('wrong')});
+    const vd=sec.querySelector('.verdict');vd.className='verdict '+(ok?'ok':'no');
+    vd.textContent=ok?`✓ ถูก (ตอบ ${K[q.a]})`:(me===undefined?`ยังไม่ได้ตอบ · คำตอบที่ถูกคือ ${K[q.a]}`:`✗ ผิด · คุณตอบ ${K[me]} คำตอบที่ถูกคือ ${K[q.a]}`)});
+  const r=document.getElementById('result');r.style.display='block';
+  const msg=sc>=9?'ยอดเยี่ยม พร้อมสอบแล้ว':sc>=7?'ดีมาก ทวนข้อที่ผิดอีกนิด':sc>=5?'ผ่านครึ่ง กลับไปอ่านหัวข้อที่ผิดในชีทสรุป':'ลองอ่านชีทสรุปอีกรอบแล้วทำใหม่';
+  r.innerHTML=`<div class="big">${sc}/10</div><p>${msg}</p><div class="grid">${Q.map((q,i)=>`<a href="#q${i+1}" style="background:${state.ans[i]===q.a?'var(--ok)':'var(--bad)'}" aria-label="ข้อ ${i+1} ${state.ans[i]===q.a?'ถูก':'ผิด'}">${i+1}</a>`).join('')}</div><p class="topic">กดเลขข้อเพื่อไปดูวิธีทำ · เขียว = ถูก, แดง = ผิด</p>`;
+  document.getElementById('submit').style.display='none';tick();
+}
+document.getElementById('submit').addEventListener('click',()=>{
+  const left=10-answered();const box=document.getElementById('result');
+  if(left>0&&!box.dataset.warned){box.dataset.warned=1;box.style.display='block';box.innerHTML=`<p>ยังไม่ได้ตอบ ${left} ข้อ กด "ส่งคำตอบ" อีกครั้งถ้าต้องการส่งเลย</p>`;box.scrollIntoView({behavior:'smooth'});return}
+  grade();window.scrollTo({top:0,behavior:'smooth'})});
+document.getElementById('reset').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){};location.reload()});
+upd();tick();if(state.done)grade();
+}
+</script>
+</body>
+</html>

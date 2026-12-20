@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สรุปตัวแปรสุ่มและการแจกแจง</title>
+<meta name="claude:search" content="ชีทสรุปเตรียมสอบกลางภาค เรื่องตัวแปรสุ่มและการแจกแจงความน่าจะเป็น ม.6 เรียงตามหัวข้อออกสอบ พร้อมสูตร วิธีคิดแบบขั้นตอนสั้น และตัวอย่างที่เฉลยแล้ว ครอบคลุมชนิดตัวแปรสุ่ม ค่าคาดหมาย ส่วนเบี่ยงเบนมาตรฐาน การแจกแจงเอกรูป และการแจกแจงทวินาม หน้าตาเป็นชีทสรุปสีขาวดำมีจุดเน้นสีส้มแดง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120d0b);--ink:light-dark(#141110,#f3ece8);--mute:light-dark(#5b5552,#b7aca6);--acc:light-dark(#e8401a,#ff6a45);--soft:light-dark(#fff1ec,#2a1712);--line:light-dark(#e6e0dc,#3a2d28);--box:light-dark(#f7f5f3,#1c1512)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Anuphan,"IBM Plex Sans Thai",sans-serif;line-height:1.2;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{background:var(--acc);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;padding-block:40px 44px;align-items:center}
+header h1{font-size:clamp(32px,5vw,50px);line-height:1.1}
+header p{margin:12px 0 0;font-size:17px;max-width:34em}
+.tag{display:inline-block;background:#fff;color:var(--acc);font-weight:600;border-radius:99px;padding:2px 14px;margin-bottom:14px;font-size:14px}
+.cheat{background:#141110;color:#f6efe9;border-radius:16px;padding:22px 24px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+.cheat div{border-top:1px solid #3d3330;padding-top:10px}
+.cheat b{display:block;font-size:13px;color:#ff9f85;font-weight:600}
+.cheat span{font-size:17px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+@media(max-width:900px){nav{position:static}}
+nav .scroll{display:flex;gap:6px;padding:10px 20px;max-width:1180px;margin:0 auto;white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:6px 12px;border-radius:99px;font-size:14px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{border-color:var(--acc);color:var(--acc);outline:none}
+section{padding:40px 0;border-bottom:1px solid var(--line)}
+section h2{font-size:clamp(24px,3vw,32px);display:flex;gap:14px;align-items:baseline}
+section h2 i{font-style:normal;color:var(--acc);font-size:.8em}
+.lead{color:var(--mute);margin:6px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--box);border-radius:14px;padding:18px 20px}
+.card h3{font-size:18px;margin-bottom:6px}
+.f{background:var(--soft);border-left:4px solid var(--acc);border-radius:8px;padding:12px 16px;font-size:18px;margin:10px 0;overflow-x:auto}
+.f small{display:block;font-size:14px;color:var(--mute)}
+ol.steps{margin:8px 0;padding-left:1.3em}ol.steps li{margin:4px 0}
+.ex{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-top:16px}
+.ex h3{font-size:16px;color:var(--acc);margin-bottom:4px}
+.ans{font-weight:600}
+.trap{background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;margin-top:16px}
+.trap b{color:var(--acc)}
+table{border-collapse:collapse;margin:8px 0;font-size:15px}
+td,th{border:1px solid var(--line);padding:4px 10px;text-align:center}
+th{background:var(--box);font-weight:600}
+.bars{display:grid;gap:4px;margin-top:8px}
+.bars div{display:grid;grid-template-columns:2.2em minmax(0,1fr) 3.6em;align-items:center;gap:8px;font-size:14px}
+.bars s{display:block;height:14px;background:var(--acc);border-radius:3px;text-decoration:none}
+footer{padding:30px 0 50px;color:var(--mute);font-size:14px}
+@media(max-width:760px){header .wrap,.grid{grid-template-columns:minmax(0,1fr)}.cheat{grid-template-columns:minmax(0,1fr)}}
+</style><style>
+figure{margin:10px 0 0;text-align:center}figure svg{max-width:100%;height:auto}
+figcaption{font-size:13px;color:var(--mute);text-align:center;margin-top:2px}
+.mini td,.mini th{padding:2px 8px;font-size:14px}
+section h2{display:block}section h2 i{margin-right:10px}
+.ex .grid{align-items:center}
+.top{display:flex;gap:16px;margin-bottom:14px;font-size:15px}.top a{color:#fff}
+.cta{display:inline-block;margin-top:16px;background:#fff;color:var(--acc);font-weight:600;padding:10px 18px;border-radius:10px;text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div>
+<div class="top"><a href="index.html">← หน้าแรก</a><a href="exam.html">ข้อสอบออนไลน์</a></div>
+<span class="tag">กลางภาค · เลือกตอบ 10 ข้อ</span>
+<h1>ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น</h1>
+<p>สรุปตามหัวข้อที่ออกสอบ 10 หัวข้อ แต่ละหัวข้อมีสูตร วิธีคิดเป็นขั้นตอน และตัวอย่างจากชีทพร้อมเฉลย</p>
+<a class="cta" href="exam.html">ลองทำข้อสอบ 10 ข้อ →</a>
+</div>
+<div class="cheat" aria-label="สูตรทั้งหมดในการ์ดเดียว">
+<div><b>ผลรวมความน่าจะเป็น</b><span>Σ P(X = x<sub>i</sub>) = 1</span></div>
+<div><b>ค่าคาดหมาย</b><span>μ = Σ x·P(X = x)</span></div>
+<div><b>ความแปรปรวน (สูตรลัด)</b><span>σ² = Σ x²·P(x) − μ²</span></div>
+<div><b>ส่วนเบี่ยงเบนมาตรฐาน</b><span>σ = √σ²</span></div>
+<div><b>เอกรูป (n ค่า)</b><span>P(X = x) = 1/n,  μ = ค่าเฉลี่ยของทุกค่า</span></div>
+<div><b>จัดหมู่</b><span>C(n,r) = n! / [r!(n−r)!]</span></div>
+<div><b>ทวินาม X ~ B(n,p)</b><span>P(X = x) = C(n,x)·p<sup>x</sup>(1−p)<sup>n−x</sup></span></div>
+<div><b>μ, σ ของทวินาม</b><span>μ = np,  σ = √(np(1−p))</span></div>
+</div>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#t1">1 ชนิดตัวแปรสุ่ม</a><a href="#t2">2 ค่าที่เป็นไปได้</a><a href="#t3">3 P(X = x)</a><a href="#t4">4 ได้เปรียบ/เสียเปรียบ</a><a href="#t5">5 μ, σ</a><a href="#t6">6 เป็นเอกรูปไหม</a><a href="#t7">7 ค่าคาดหมายเอกรูป</a><a href="#t8">8 C(n,r)</a><a href="#t9">9 ทวินาม</a><a href="#t10">10 μ, σ ทวินาม</a><a href="exam.html">ข้อสอบออนไลน์ →</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="t1">
+<h2><i>1</i>ชนิดตัวแปรสุ่ม: ไม่ต่อเนื่อง / ต่อเนื่อง</h2>
+<p class="lead">ตัวแปรสุ่ม คือฟังก์ชันจากปริภูมิตัวอย่าง S ไปยังจำนวนจริง (แปลงผลการทดลองให้เป็นตัวเลข)</p><figure data-fig="map"></figure><figcaption>โยนเหรียญ 3 ครั้ง: แต่ละผลลัพธ์ใน S ถูกส่งไปยังค่าของ X (จำนวนหัว) เพียงค่าเดียว</figcaption>
+<div class="grid">
+<div class="card"><h3>ไม่ต่อเนื่อง (discrete)</h3>
+<p>ค่าที่เป็นไปได้<b>นับได้</b> เรียงทีละค่าได้ อาจเป็นเซตจำกัดหรืออนันต์ก็ได้<br>
+คำที่เจอบ่อย: <b>จำนวน…, กี่ครั้ง, กี่คน, กี่ข้อ, ผลบวกแต้ม</b></p>
+<p>เช่น ผลบวกแต้มลูกเต๋า 2 ลูก {2,…,12} · โยนจนขึ้นหัว {1,2,3,…}</p></div>
+<div class="card"><h3>ต่อเนื่อง (continuous)</h3>
+<p>ค่าที่เป็นไปได้เป็น<b>ช่วง</b>ของจำนวนจริง<br>
+คำที่เจอบ่อย: <b>ความสูง, น้ำหนัก, เวลา, ระยะทาง, อุณหภูมิ</b> (ของที่ "วัด")</p>
+<p>เช่น ความสูง [150, 190] ซม. · เวลาจนแผ่นดินไหวครั้งถัดไป [0, ∞)</p></div>
+</div>
+<div class="trap"><b>วิธีตัดสินเร็ว:</b> ถ้า "นับ" ได้ → ไม่ต่อเนื่อง · ถ้า "วัด" ได้ → ต่อเนื่อง<br>
+จำนวนข้อที่ตอบถูกจาก 50 ข้อ → ไม่ต่อเนื่อง · น้ำหนักทารกแรกเกิด → ต่อเนื่อง</div>
+</section>
+
+<section id="t2">
+<h2><i>2</i>ค่าที่เป็นไปได้ x ∈ {…}</h2>
+<p class="lead">คือเซตของผลลัพธ์ที่ตัวแปรสุ่มให้ได้ ให้เขียนจากค่าน้อยสุดไปมากสุดแล้วเช็กว่ามีค่าตรงกลางครบ</p>
+<div class="grid">
+<div class="card"><h3>วิธีหา</h3>
+<ol class="steps"><li>อ่านว่า X "นับ/รวม" อะไร</li><li>หาค่าน้อยสุด และค่ามากสุด</li><li>ไล่ค่าตรงกลาง แล้วตัดค่าที่เกิดไม่ได้ทิ้ง</li></ol></div>
+<div class="card"><h3>ตัวอย่าง</h3>
+<p>โยนเหรียญ 3 ครั้ง, X = จำนวนหัว → <span class="ans">{0, 1, 2, 3}</span><br>
+ทอดลูกเต๋า 2 ลูก, Y = ผลบวก → <span class="ans">{2, 3, …, 12}</span><br>
+โยนเหรียญ 6 ครั้ง, X = จำนวนหัว → <span class="ans">{0, 1, …, 6}</span> (มี n+1 ค่า)<br>
+หยิบเบี้ย 2 อันจาก {3,5,6,7,8,11} ไม่ใส่คืน, X = ผลบวก → <span class="ans">{8, 9, …, 19}</span></p></div>
+</div>
+<div class="trap"><b>กับดัก:</b> จำนวนหัวจาก n ครั้ง เริ่มที่ <b>0</b> ไม่ใช่ 1 · ผลบวกลูกเต๋า 2 ลูกเริ่มที่ <b>2</b></div>
+</section>
+
+<section id="t3">
+<h2><i>3</i>ความน่าจะเป็นของตัวแปรสุ่ม P(X = x<sub>i</sub>)</h2>
+<p class="lead">ทำเป็นตาราง x กับ P(X = x) เรียกว่าการแจกแจงความน่าจะเป็น ทุกช่องต้องอยู่ระหว่าง 0 ถึง 1 และรวมกันได้ 1</p>
+<div class="grid">
+<div class="card"><h3>วิธีหา 2 แบบ</h3>
+<div class="f">จากตารางความถี่: P(X = x) = ความถี่ ÷ จำนวนทั้งหมด</div>
+<div class="f">จากการทดลอง: P(X = x) = n(เหตุการณ์ X = x) ÷ n(S)</div>
+<p>เช็กท้ายทุกครั้ง: รวมทุกช่องต้องได้ 1</p></div>
+<div class="card"><h3>ตัวอย่าง: โยนเหรียญ 3 ครั้ง (n(S) = 8)</h3>
+<table><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>P(X=x)</th><td>1/8</td><td>3/8</td><td>3/8</td><td>1/8</td></tr></table>
+<figure data-fig="tree"></figure><figcaption>แผนภาพต้นไม้: 8 ผลลัพธ์</figcaption><figure data-fig="coin"></figure><figcaption>กราฟการแจกแจงของ X</figcaption></div>
+</div>
+<div class="ex"><h3>ตัวอย่างที่ 1: จำนวนพี่น้องของนักเรียน 50 คน</h3>
+<table><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>ความถี่</th><td>6</td><td>22</td><td>17</td><td>4</td><td>1</td></tr><tr><th>P(X=x)</th><td>0.12</td><td>0.44</td><td>0.34</td><td>0.08</td><td>0.02</td></tr></table>
+<p>หารความถี่ด้วย 50 ทุกช่อง → รวมได้ 1 ✓</p><figure data-fig="sib"></figure><figcaption>การแจกแจงของจำนวนพี่น้อง</figcaption></div>
+<div class="ex"><h3>ตัวอย่างที่ 3: ผลบวกแต้มลูกเต๋า 2 ลูก (n(S) = 36)</h3>
+<p>จำนวนวิธีขึ้นเป็นรูปภูเขา: y = 2,3,4,5,6,<b>7</b>,8,9,10,11,12 ได้ 1,2,3,4,5,<b>6</b>,5,4,3,2,1 วิธี → P(Y = y) = จำนวนวิธี/36<br>
+เช่น P(Y = 7) = 6/36 = 1/6, P(Y = 10) = 3/36 = 1/12</p><div class="grid"><div><table class="mini" id="dicetab"></table><figcaption>ตารางผลบวก 2 ลูก: ผลบวก 7 อยู่แนวทแยง (6 วิธี)</figcaption></div><div><figure data-fig="dice"></figure><figcaption>จำนวนวิธีของผลบวก y (จาก 36)</figcaption></div></div></div>
+</section>
+
+<section id="t4">
+<h2><i>4</i>ค่าคาดหมาย: ได้เปรียบ / เสียเปรียบ</h2>
+<p class="lead">ให้ X = เงินสุทธิที่ผู้เล่นได้ในแต่ละครั้ง (เงินรางวัลลบค่าตั๋ว) แล้วหา μ</p>
+<div class="grid">
+<div class="card"><h3>วิธีคิด</h3>
+<ol class="steps"><li>เขียนทุกกรณี พร้อม<b>เงินสุทธิ</b> = รางวัล − ค่าตั๋ว (แพ้ = −ค่าตั๋ว)</li><li>หาความน่าจะเป็นของแต่ละกรณี</li><li>μ = Σ (เงินสุทธิ × ความน่าจะเป็น)</li></ol>
+<div class="f">μ &gt; 0 → <b>ได้เปรียบ</b> · μ &lt; 0 → <b>เสียเปรียบ</b> · μ = 0 → ยุติธรรม</div>
+<p>ทางลัด: หา E(รางวัล) แล้วลบค่าตั๋ว ได้ผลเท่ากัน</p></div>
+<div class="card"><h3>ตัวอย่างที่ 5: วงล้อ 1–7 ตั๋ว 10 บาท ได้เลขคี่รับ 20 บาท</h3>
+<p>เลขคี่ {1,3,5,7} → P(ชนะ) = 4/7, P(แพ้) = 3/7<br>
+ชนะ: สุทธิ 20 − 10 = +10 · แพ้: −10</p>
+<div class="f">μ = 10(4/7) + (−10)(3/7) = 10/7 ≈ 1.43 บาท</div>
+<p class="ans">μ &gt; 0 → ผู้เล่นได้เปรียบ เล่นหลายครั้งเฉลี่ยได้ครั้งละ ≈ 1.43 บาท</p><figure data-fig="wheel"></figure><figcaption>ช่องสีส้ม = เลขคี่ 4 ใน 7 ช่อง</figcaption></div>
+</div>
+<div class="ex"><h3>ตัวอย่างที่ 9: สลาก 20, 50, 100, 500 บาท ตั๋วใบละ 150 บาท</h3>
+<p>E(รางวัล) = (20 + 50 + 100 + 500)/4 = 670/4 = 167.5 บาท → สุทธิ = 167.5 − 150 = <span class="ans">+17.5 บาท → ได้เปรียบ</span></p><figure data-fig="ticket"></figure><figcaption>E(รางวัล) สูงกว่าค่าตั๋ว → ได้เปรียบ</figcaption></div>
+<div class="trap"><b>กับดัก:</b> ลืมหักค่าตั๋ว หรือหักซ้ำสองรอบ (ถ้าใช้เงินสุทธิในตารางแล้ว ไม่ต้องลบค่าตั๋วอีก)</div>
+</section>
+
+<section id="t5">
+<h2><i>5</i>μ<sub>x</sub> และ σ<sub>x</sub> ของตัวแปรสุ่มไม่ต่อเนื่อง</h2>
+<p class="lead">μ คือค่าเฉลี่ยระยะยาว σ บอกว่าค่ากระจายห่างจาก μ มากแค่ไหน</p>
+<div class="grid">
+<div class="card"><h3>สูตร</h3>
+<div class="f">μ<sub>x</sub> = Σ x<sub>i</sub>·P(X = x<sub>i</sub>)</div>
+<div class="f">σ<sub>x</sub>² = Σ (x<sub>i</sub> − μ)²·P(X = x<sub>i</sub>)<small>นิยามในชีท</small></div>
+<div class="f">σ<sub>x</sub>² = Σ x<sub>i</sub>²·P(X = x<sub>i</sub>) − μ²<small>สูตรลัด คิดง่ายกว่า ได้ค่าเท่ากัน</small></div>
+<div class="f">σ<sub>x</sub> = √σ<sub>x</sub>²</div></div>
+<div class="card"><h3>วิธีคิดด้วยตาราง (เร็วสุด)</h3>
+<ol class="steps"><li>ทำ 4 คอลัมน์: x, P, x·P, x²·P</li><li>รวมคอลัมน์ x·P → μ</li><li>รวมคอลัมน์ x²·P แล้วลบ μ² → σ²</li><li>ถอดราก → σ</li></ol>
+<p>ถ้าการแจกแจงสมมาตร (เช่น ลูกเต๋า, เหรียญ) μ = ค่าตรงกลางเลย</p></div>
+</div>
+<div class="ex"><h3>ตัวอย่างที่ 6: โยนเหรียญ 3 ครั้ง</h3>
+<table><tr><th>x</th><th>P</th><th>x·P</th><th>x²·P</th></tr>
+<tr><td>0</td><td>1/8</td><td>0</td><td>0</td></tr><tr><td>1</td><td>3/8</td><td>3/8</td><td>3/8</td></tr><tr><td>2</td><td>3/8</td><td>6/8</td><td>12/8</td></tr><tr><td>3</td><td>1/8</td><td>3/8</td><td>9/8</td></tr>
+<tr><th>รวม</th><th>1</th><th>12/8 = 1.5</th><th>24/8 = 3</th></tr></table>
+<p>μ = 1.5 · σ² = 3 − 1.5² = <span class="ans">0.75</span> · σ = √0.75 ≈ <span class="ans">0.866</span></p><figure data-fig="coinmu"></figure><figcaption>เส้นประคือ μ = 1.5 และลูกศรคือช่วง μ ± σ</figcaption></div>
+<div class="ex"><h3>ตัวอย่างที่ 4 และ 7</h3>
+<p>พี่น้อง: μ = 0(0.12) + 1(0.44) + 2(0.34) + 3(0.08) + 4(0.02) = <span class="ans">1.44 คน</span><br>
+ลูกเต๋า 2 ลูก: μ = <span class="ans">7</span>, σ² = 35/6 ≈ <span class="ans">5.83</span>, σ ≈ <span class="ans">2.42</span><br>
+เบี้ย {3,5,6,7,8,11} หยิบ 2 อันไม่ใส่คืน: μ = 40/3 ≈ <span class="ans">13.33</span>, σ² ≈ <span class="ans">9.96</span>, σ ≈ <span class="ans">3.16</span></p></div>
+</section>
+
+<section id="t6">
+<h2><i>6</i>การแจกแจงเอกรูปไม่ต่อเนื่อง: เป็น / ไม่เป็น</h2>
+<p class="lead">เป็นเอกรูปเมื่อ<b>ทุกค่า</b>ของ X มีความน่าจะเป็น<b>เท่ากัน</b> = 1/n (n = จำนวนค่าที่เป็นไปได้) กราฟแท่งสูงเท่ากันหมด</p><div class="grid"><div><figure data-fig="die"></figure><figcaption>เป็นเอกรูป: ลูกเต๋า 1 ลูก ทุกแท่งสูง 1/6</figcaption></div><div><figure data-fig="notu"></figure><figcaption>ไม่เป็นเอกรูป: จำนวนหัว โยน 3 ครั้ง</figcaption></div></div>
+<div class="grid">
+<div class="card"><h3>วิธีตรวจ</h3>
+<ol class="steps"><li>หาค่าที่เป็นไปได้ทั้งหมด (นับ n)</li><li>หา P ของแต่ละค่า</li><li>ทุกค่าเท่ากับ 1/n หรือไม่ → เท่าทุกค่า = เป็น, มีค่าใดต่าง = ไม่เป็น</li></ol></div>
+<div class="card"><h3>คำถามท้ายหัวข้อในชีท</h3>
+<p>X₁ จำนวนหัว โยน 1 ครั้ง: P(0) = P(1) = 1/2 → <span class="ans">เป็น</span><br>
+X₂ จำนวนก้อย โยน 10 ครั้ง: P(5) มากกว่า P(0) → <span class="ans">ไม่เป็น</span> (เป็นทวินาม)<br>
+X₃ ผลรวมสลาก 2 ใบจาก 10, 30, 60, 80: ได้ 40, 70, 90, 90, 110, 140 (90 ซ้ำ) → <span class="ans">ไม่เป็น</span><br>
+X₄ สินค้าเสีย 0–4 ชิ้น แต่ละแบบ 16 กล่องจาก 80: ทุกค่า = 1/5 → <span class="ans">เป็น</span></p></div>
+</div>
+<div class="trap"><b>สังเกตเร็ว:</b> "ผลรวม / จำนวนครั้งจากหลายรอบ" มักไม่เป็นเอกรูป เพราะค่ากลางเกิดได้หลายวิธี · "สุ่ม 1 ครั้งจากของที่ต่างกันหมด" มักเป็นเอกรูป</div>
+</section>
+
+<section id="t7">
+<h2><i>7</i>ค่าคาดหมายของการแจกแจงเอกรูป</h2>
+<p class="lead">เพราะทุกค่ามี P = 1/n ค่าคาดหมายจึงเป็นแค่ค่าเฉลี่ยเลขคณิตของทุกค่า</p>
+<div class="grid">
+<div class="card"><h3>สูตร</h3>
+<div class="f">μ = (x₁ + x₂ + … + x<sub>n</sub>) / n</div>
+<p>ถ้าเป็นจำนวนเรียงติดกัน a, a+1, …, b ใช้ μ = (a + b)/2 ได้เลย</p></div>
+<div class="card"><h3>ตัวอย่าง</h3>
+<p>ลูกเต๋า 1 ลูก (ตัวอย่างที่ 8): P = 1/6 ทุกหน้า → μ = (1 + 6)/2 = <span class="ans">3.5</span><br>
+สลาก 20, 50, 100, 500 (ตัวอย่างที่ 9): μ = 670/4 = <span class="ans">167.5 บาท</span></p></div>
+</div>
+</section>
+
+<section id="t8">
+<h2><i>8</i>จัดหมู่ C(n, r)</h2>
+<p class="lead">ใช้ในสูตรทวินาม: จำนวนวิธีเลือก x ครั้งที่สำเร็จจาก n ครั้ง</p>
+<div class="grid">
+<div class="card"><h3>สูตรและทางลัด</h3>
+<div class="f">C(n, r) = n! / [r!(n − r)!]</div>
+<p>ทางลัด: คูณลง r ตัวจาก n แล้วหาร r!<br>เช่น C(7,2) = (7×6)/(2×1) = 21</p>
+<p>C(n,0) = C(n,n) = 1 · C(n,1) = n · C(n,r) = C(n, n−r)</p></div>
+<div class="card"><h3>ค่าที่ใช้บ่อย</h3>
+<table><tr><th>n</th><th>r = 0</th><th>1</th><th>2</th><th>3</th></tr>
+<tr><td>5</td><td>1</td><td>5</td><td>10</td><td>10</td></tr>
+<tr><td>6</td><td>1</td><td>6</td><td>15</td><td>20</td></tr>
+<tr><td>7</td><td>1</td><td>7</td><td>21</td><td>35</td></tr></table>
+<p>C(7,5) = C(7,2) = 21 · C(6,4) = C(6,2) = 15</p><figure data-fig="pascal"></figure><figcaption>สามเหลี่ยมปาสคาล: แถว n ตำแหน่ง r คือ C(n,r)</figcaption></div>
+</div>
+</section>
+
+<section id="t9">
+<h2><i>9</i>การแจกแจงทวินาม X ~ B(n, p)</h2>
+<p class="lead">X = จำนวนครั้งที่สำเร็จจากการทดลอง n ครั้ง ใช้ได้เมื่อครบ 3 เงื่อนไข</p>
+<div class="grid">
+<div class="card"><h3>เช็กว่าเป็นทวินามไหม</h3>
+<ol class="steps"><li>ทำซ้ำ <b>n ครั้ง</b> แต่ละครั้ง<b>เป็นอิสระ</b>กัน (เช่น โยน/ทอดซ้ำ, หยิบแบบใส่คืน)</li><li>แต่ละครั้งมีผลแค่ <b>2 แบบ</b>: สำเร็จ / ไม่สำเร็จ</li><li>P(สำเร็จ) = <b>p เท่ากันทุกครั้ง</b></li></ol>
+<p>หยิบแบบ<b>ไม่ใส่คืน</b> → ไม่เป็นทวินาม (p เปลี่ยน)</p></div>
+<div class="card"><h3>สูตร</h3>
+<div class="f">P(X = x) = C(n, x)·p<sup>x</sup>·(1 − p)<sup>n − x</sup><small>x = 0, 1, …, n</small></div>
+<ol class="steps"><li>ระบุ "สำเร็จ" คืออะไร → หา n, p</li><li>แปลงคำถามเป็นค่า x: "อย่างน้อย 3" = 3,…,n · "ไม่เกิน 1" = 0,1 · "น้อยกว่า 3" = 0,1,2</li><li>แทนสูตรทีละค่าแล้วบวก</li></ol>
+<p>ทางลัด: P(X ≥ k) = 1 − P(X &lt; k) ใช้เมื่อฝั่งตรงข้ามมีน้อยค่ากว่า</p></div>
+</div>
+
+<div class="ex"><h3>ตัวอย่างที่ 10: ทอดลูกเต๋า 7 ครั้ง X = จำนวนครั้งที่ขึ้นแต้ม 5</h3>
+<p>อิสระ, 2 ผล (ขึ้น 5 / ไม่ขึ้น), p = 1/6 ทุกครั้ง → <b>X ~ B(7, 1/6)</b></p>
+<div class="f">P(X = 5) = C(7,5)(1/6)<sup>5</sup>(5/6)<sup>2</sup> = 21 × 25 / 6<sup>7</sup> = 525/279936 ≈ 0.0019</div><figure data-fig="b7"></figure><figcaption>การแจกแจงของ X ~ B(7, 1/6)</figcaption></div>
+
+<div class="ex"><h3>ตัวอย่างที่ 11: สมุนไพร p(หาย) = 0.5 สุ่มผู้ป่วย 6 คน, P(หายอย่างน้อย 3 คน)</h3>
+<p>X ~ B(6, 0.5) และ 0.5<sup>6</sup> = 1/64 ทุกพจน์ เหลือแค่บวก C(6,x)</p>
+<div class="f">P(X ≥ 3) = [C(6,3) + C(6,4) + C(6,5) + C(6,6)]/64 = (20 + 15 + 6 + 1)/64 = 42/64 = 21/32 ≈ 0.656</div><figure data-fig="b6"></figure><figcaption>แท่งสีส้มรวมกัน = P(X ≥ 3)</figcaption></div>
+
+<div class="ex"><h3>ตัวอย่างที่ 12: p(ชำรุด) = 0.05 สุ่ม 5 ชิ้น ผ่านถ้าชำรุดไม่เกิน 1</h3>
+<div class="f">P(X ≤ 1) = (0.95)<sup>5</sup> + 5(0.05)(0.95)<sup>4</sup> = 0.7738 + 0.2036 ≈ 0.9774</div>
+<p>ส่ง 100 กล่อง → ผ่านประมาณ 100 × 0.9774 ≈ <span class="ans">98 กล่อง</span></p><figure data-fig="b5"></figure><figcaption>X ~ B(5, 0.05): แท่งสีส้มคือผ่าน (X ≤ 1)</figcaption></div>
+
+<div class="ex"><h3>คำถามท้ายบท</h3>
+<p><b>1.</b> X ~ B(6, 0.3), P(X ≤ 2) = 0.7<sup>6</sup> + 6(0.3)(0.7)<sup>5</sup> + 15(0.3)²(0.7)<sup>4</sup> = 0.1176 + 0.3025 + 0.3241 ≈ <span class="ans">0.7443</span></p>
+<p><b>2.</b> เหรียญไม่เที่ยง P(ก้อย) = 0.6 → P(หัว) = <b>p = 0.4</b>, โยน 6 ครั้ง, X = จำนวนหัว<br>
+ค่าที่เป็นไปได้ {0,1,…,6} · เป็นทวินาม (6 ครั้งอิสระ, 2 ผล, p คงที่)<br>
+P(X &lt; 3) = 0.6<sup>6</sup> + 6(0.4)(0.6)<sup>5</sup> + 15(0.4)²(0.6)<sup>4</sup> = 0.0467 + 0.1866 + 0.3110 ≈ <span class="ans">0.5443</span><br>
+เฉลี่ยขึ้นหัว μ = 6(0.4) = <span class="ans">2.4 ครั้ง</span> · σ² = 6(0.4)(0.6) = <span class="ans">1.44</span> · σ = <span class="ans">1.2</span></p></div>
+<div class="trap"><b>กับดัก:</b> โจทย์ให้ P ของสิ่งที่<b>ไม่ได้</b>นับ (เช่น ให้ P(ก้อย) แต่ถามจำนวนหัว) ต้องใช้ p = 1 − ค่านั้น</div>
+</section>
+
+<section id="t10">
+<h2><i>10</i>μ<sub>x</sub> และ σ<sub>x</sub> ของการแจกแจงทวินาม</h2>
+<p class="lead">ไม่ต้องทำตาราง ใช้สูตรตรงได้เลย</p>
+<div class="grid">
+<div class="card"><h3>สูตร</h3>
+<div class="f">μ<sub>x</sub> = np</div>
+<div class="f">σ<sub>x</sub>² = np(1 − p)</div>
+<div class="f">σ<sub>x</sub> = √(np(1 − p))</div></div>
+<div class="card"><h3>ตัวอย่าง</h3>
+<p>B(7, 1/6): μ = 7/6 ≈ <span class="ans">1.17</span>, σ² = 7(1/6)(5/6) = <span class="ans">35/36</span><br>
+B(6, 0.5): μ = <span class="ans">3 คน</span>, σ = √1.5 ≈ <span class="ans">1.22</span> → สุ่มผู้ป่วย 6 คนหลายกลุ่ม เฉลี่ยหายกลุ่มละ 3 คน ส่วนใหญ่อยู่ในช่วงประมาณ 3 ± 1.22 คน<br>
+B(6, 0.4): μ = <span class="ans">2.4</span>, σ = <span class="ans">1.2</span></p></div>
+</div>
+<div class="trap"><b>กับดัก:</b> โจทย์ถาม "ความแปรปรวน" ตอบ σ² (ไม่ถอดราก) · ถาม "ส่วนเบี่ยงเบนมาตรฐาน" ตอบ σ (ถอดราก)</div>
+</section>
+
+</main>
+<footer><div class="wrap">สรุปจากชีท "ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น" หน้า 1–17 ตามหัวข้อกลางภาค · คำตอบตัวอย่างคำนวณใหม่และตรวจด้วยโปรแกรมแล้ว</div></footer>
+<script>
+{
+const A='#e8401a',K='#141110',G='#b9b2ae',M='#5b5552';
+const esc=t=>String(t);
+function bar(data,o={}){
+  const W=o.w||520,H=o.h||200,l=44,r=10,t=18,b=34,pw=W-l-r,ph=H-t-b;
+  const max=o.max||Math.max(...data.map(d=>d[1]))*1.15;
+  const bw=pw/data.length;let g='';
+  for(let i=0;i<=4;i++){const v=max*i/4,y=t+ph-ph*i/4;g+=`<line x1="${l}" x2="${W-r}" y1="${y}" y2="${y}" stroke="#eee"/><text x="${l-6}" y="${y+4}" font-size="10" text-anchor="end" fill="${M}">${o.fmt?o.fmt(v):v.toFixed(2)}</text>`}
+  data.forEach((d,i)=>{const h=ph*d[1]/max,x=l+i*bw+bw*0.18,y=t+ph-h,c=(o.col?o.col(d,i):A);
+    g+=`<rect x="${x}" y="${y}" width="${bw*0.64}" height="${h}" fill="${c}" rx="2"/>`;
+    g+=`<text x="${x+bw*0.32}" y="${t+ph+14}" font-size="11" text-anchor="middle" fill="${K}">${esc(d[0])}</text>`;
+    if(o.lab!==false)g+=`<text x="${x+bw*0.32}" y="${y-4}" font-size="10" text-anchor="middle" fill="${K}">${d[2]??(o.vf?o.vf(d[1]):d[1].toFixed(3))}</text>`;});
+  g+=`<line x1="${l}" x2="${W-r}" y1="${t+ph}" y2="${t+ph}" stroke="${K}"/><line x1="${l}" x2="${l}" y1="${t}" y2="${t+ph}" stroke="${K}"/>`;
+  g+=`<text x="${l+pw/2}" y="${H-4}" font-size="11" text-anchor="middle" fill="${M}">${o.xl||'x'}</text>`;
+  if(o.extra)g+=o.extra({l,t,pw,ph,bw,max});
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans Thai, Thonburi, sans-serif">${g}</svg>`;
+}
+const C=(n,k)=>{let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return r};
+const binom=(n,p)=>Array.from({length:n+1},(_,k)=>[k,C(n,k)*p**k*(1-p)**(n-k)]);
+const coin=[[0,1/8,'1/8'],[1,3/8,'3/8'],[2,3/8,'3/8'],[3,1/8,'1/8']];
+const figs={
+ map(){const outs=['HHH','HHT','HTH','THH','HTT','THT','TTH','TTT'],val=o=>[...o].filter(c=>c=='H').length;
+  let g=`<rect x="20" y="20" width="130" height="250" rx="12" fill="none" stroke="${A}" stroke-width="2"/><text x="85" y="14" font-size="12" text-anchor="middle">ปริภูมิตัวอย่าง S</text>`;
+  g+=`<rect x="300" y="40" width="70" height="210" rx="12" fill="none" stroke="${A}" stroke-width="2"/><text x="335" y="34" font-size="12" text-anchor="middle">ค่าของ X</text>`;
+  const vy=v=>220-v*55;[0,1,2,3].forEach(v=>g+=`<text x="335" y="${vy(v)+5}" font-size="15" font-weight="700" text-anchor="middle">${v}</text>`);
+  outs.forEach((o,i)=>{const y=42+i*29;g+=`<text x="85" y="${y+4}" font-size="13" text-anchor="middle">${o}</text><line x1="115" y1="${y}" x2="318" y2="${vy(val(o))}" stroke="${A}" stroke-width="1.2" marker-end="url(#ar)"/>`});
+  g+=`<text x="400" y="130" font-size="12" fill="${M}">X = จำนวนหัว</text>`;
+  return `<svg viewBox="0 0 500 280" width="500" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans Thai, Thonburi, sans-serif"><defs><marker id="ar" viewBox="0 0 8 8" refX="8" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0L8,4L0,8z" fill="${A}"/></marker></defs>${g}</svg>`},
+ tree(){let g='';const X0=14,dx=78;const node=(x,y,t,c)=>g+=`<circle cx="${x}" cy="${y}" r="11" fill="${c||'#fff'}" stroke="${t=='H'?A:K}"/><text x="${x}" y="${y+4}" font-size="12" text-anchor="middle" fill="${t=='H'?A:K}" font-weight="700">${t}</text>`;
+  const rec=(x,y,lv,span,path)=>{if(lv==3){g+=`<text x="${x+18}" y="${y+5}" font-size="13" fill="${K}">${path} → X=${[...path].filter(c=>c=='H').length}</text>`;return}
+   ['H','T'].forEach((t,i)=>{const ny=y+(i?1:-1)*span/2,nx=x+dx;g+=`<line x1="${x+11}" y1="${y}" x2="${nx-11}" y2="${ny}" stroke="${G}"/>`;rec(nx,ny,lv+1,span/2,path+t);node(nx,ny,t)})};
+  rec(X0,130,0,240,'');g+=`<circle cx="${X0}" cy="130" r="5" fill="${K}"/>`;
+  return `<svg viewBox="0 0 345 265" width="345" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans Thai, Thonburi, sans-serif">${g}</svg>`},
+ coin(){return bar(coin,{max:0.45,w:340,h:200,vf:v=>({0.125:'1/8',0.375:'3/8'})[v]})},
+ sib(){return bar([[0,.12],[1,.44],[2,.34],[3,.08],[4,.02]],{max:0.5,h:180,vf:v=>v.toFixed(2),xl:'x (จำนวนพี่น้อง)'})},
+ dice(){return bar([2,3,4,5,6,7,8,9,10,11,12].map(y=>[y,6-Math.abs(7-y)]),{max:7,w:340,h:220,vf:v=>v+'/36',fmt:v=>v.toFixed(0),xl:'y (ผลบวก)',col:d=>d[0]==7?A:'#f39a82'})},
+ wheel(){let g='';const R=95,cx=110,cy=110;for(let i=0;i<7;i++){const a0=(-90+i*360/7)*Math.PI/180,a1=(-90+(i+1)*360/7)*Math.PI/180,am=(a0+a1)/2;
+   g+=`<path d="M${cx},${cy}L${cx+R*Math.cos(a0)},${cy+R*Math.sin(a0)}A${R},${R} 0 0 1 ${cx+R*Math.cos(a1)},${cy+R*Math.sin(a1)}Z" fill="${(i+1)%2?A:'#f3eeeb'}" stroke="#fff" stroke-width="2"/>`;
+   g+=`<text x="${cx+62*Math.cos(am)}" y="${cy+62*Math.sin(am)+6}" font-size="18" font-weight="700" text-anchor="middle" fill="${(i+1)%2?'#fff':K}">${i+1}</text>`}
+  g+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${K}" stroke-width="2"/><line x1="${cx}" y1="${cy}" x2="${cx+55}" y2="${cy-40}" stroke="${K}" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="6" fill="${K}"/>`;
+  g+=`<g font-size="19"><text x="225" y="78">คี่ P = 4/7 → +10</text><text x="225" y="112">คู่ P = 3/7 → −10</text><text x="225" y="156" font-weight="700" fill="${A}">μ ≈ 1.43 บาท</text></g>`;
+  return `<svg viewBox="0 0 400 220" width="400" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans Thai, Thonburi, sans-serif">${g}</svg>`},
+ ticket(){const rows=[['ค่าตั๋ว',150,K],['E(รางวัล)',167.5,A]];let g='';rows.forEach(([n,v,c],i)=>{const y=20+i*40,w=v/200*330;g+=`<text x="90" y="${y+18}" font-size="12" text-anchor="end">${n}</text><rect x="100" y="${y}" width="${w}" height="26" rx="3" fill="${c}"/><text x="${106+w}" y="${y+18}" font-size="12">${v} บาท</text>`});
+  return `<svg viewBox="0 0 500 105" width="500" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans Thai, Thonburi, sans-serif">${g}</svg>`},
+ coinmu(){return bar(coin,{max:0.5,h:200,extra:({l,t,pw,ph,bw})=>{const X=v=>l+v*bw+bw*0.5,y=t+ph*0.08;
+   return `<line x1="${X(1.5)}" x2="${X(1.5)}" y1="${t}" y2="${t+ph}" stroke="${K}" stroke-width="2" stroke-dasharray="5 4"/><text x="${X(1.5)+5}" y="${t+10}" font-size="11">μ = 1.5</text><line x1="${X(1.5-0.866)}" x2="${X(1.5+0.866)}" y1="${y+16}" y2="${y+16}" stroke="${K}" marker-start="url(#a2)" marker-end="url(#a2)"/><text x="${X(1.5+0.9)}" y="${y+20}" font-size="11">μ ± σ</text><defs><marker id="a2" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L8,4L0,8z" fill="${K}"/></marker></defs>`}})},
+ die(){return bar([1,2,3,4,5,6].map(x=>[x,1/6,'1/6']),{max:0.25,w:320,h:190})},
+ notu(){return bar(coin,{max:0.45,w:320,h:190,col:()=>G})},
+ pascal(){let g='';for(let n=0;n<=7;n++){g+=`<text x="0" y="${22+n*24}" font-size="12" fill="${M}">n=${n}</text>`;for(let k=0;k<=n;k++){const x=185+(k*2-n)*18;g+=`<text x="${x}" y="${22+n*24}" font-size="14" text-anchor="middle" ${n==7&&(k==2||k==5)||n==6&&k==4?`fill="${A}" font-weight="700"`:''}>${C(n,k)}</text>`}}
+  return `<svg viewBox="0 0 335 200" width="335" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans Thai, Thonburi, sans-serif">${g}</svg>`},
+ b7(){return bar(binom(7,1/6),{max:0.45,h:190,col:d=>d[0]==5?K:A})},
+ b6(){return bar(binom(6,.5).map(d=>[d[0],d[1],Math.round(d[1]*64)+'/64']),{max:0.38,h:190,col:d=>d[0]>=3?A:G})},
+ b5(){return bar(binom(5,.05),{max:0.9,h:180,col:d=>d[0]<=1?A:G,vf:v=>v.toFixed(4)})}
+};
+document.querySelectorAll('figure[data-fig]').forEach(f=>{f.innerHTML=figs[f.dataset.fig]()});
+const dt=document.getElementById('dicetab');
+if(dt){let h='<tr><th>+</th>'+[1,2,3,4,5,6].map(i=>`<th>${i}</th>`).join('')+'</tr>';for(let a=1;a<=6;a++){h+=`<tr><th>${a}</th>`+[1,2,3,4,5,6].map(b=>`<td${a+b==7?` style="background:${A};color:#fff;font-weight:700"`:''}>${a+b}</td>`).join('')+'</tr>'}dt.innerHTML=h}
+}
+
+</script>
+</body>
+</html>
