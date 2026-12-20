@@ -1,0 +1,680 @@
+% ข้อสอบชุดที่ 2 (ระดับยาก): ปรนัย 10 ข้อ + อัตนัย 10 ข้อ พร้อมเฉลยละเอียด
+% ตัวเลขทุกข้อออกแบบให้คิดมือได้ในห้องสอบ หรือตอบในรูปสูตรได้
+% คอมไพล์ด้วย XeLaTeX (Overleaf: Menu -> Compiler -> XeLaTeX)
+\documentclass[12pt,a4paper]{article}
+\usepackage[a4paper,top=2cm,bottom=2.2cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{fontspec}
+\usepackage{unicode-math}
+\IfFontExistsTF{Laksaman}{\setmainfont{Laksaman}[Scale=1.3]}{%
+ \IfFontExistsTF{Laksaman.otf}{\setmainfont{Laksaman.otf}[Scale=1.3,BoldFont=Laksaman-Bold.otf]}{%
+  \setmainfont{Thonburi}[Scale=1.0]}}
+\setmathfont{latinmodern-math.otf}[Scale=1.22]
+\XeTeXlinebreaklocale "th"
+\XeTeXlinebreakskip = 0pt plus 0.01pt
+\linespread{1.3}
+\raggedright
+
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+
+\definecolor{acc}{HTML}{D9361A}
+\definecolor{ink}{HTML}{1A1716}
+\definecolor{green}{HTML}{2E7D4F}
+\definecolor{greensoft}{HTML}{E9F5EE}
+\definecolor{warn}{HTML}{B3261E}
+\definecolor{warnsoft}{HTML}{FDECEA}
+\definecolor{bluesoft}{HTML}{EAF2FA}
+\definecolor{blue}{HTML}{1F5F99}
+\definecolor{gray1}{HTML}{6B6461}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{topsep=2pt,itemsep=3pt}
+\renewcommand{\arraystretch}{1.3}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\tcbset{halign=flush left}
+
+\newcommand{\sheetpart}{ตอนที่ 1 ปรนัย}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\color{gray1}ข้อสอบชุดที่ 2: ตัวแปรสุ่มและการแจกแจงความน่าจะเป็น}
+\rhead{\small\color{gray1}\sheetpart}
+\cfoot{\small หน้า \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\nCr}[2]{\binom{#1}{#2}}
+
+% ---------- ตอนที่ 1: ปรนัย ----------
+\newcounter{q}
+\newcommand{\qbox}[1]{\stepcounter{q}\par\medskip
+  \begin{tcolorbox}[enhanced,colback=white,colframe=ink!25,boxrule=0.8pt,arc=3pt,
+    left=10pt,right=10pt,top=6pt,bottom=6pt]
+  {\bfseries\color{acc}ข้อ \theq.}\ \ #1}
+\newcommand{\qend}{\end{tcolorbox}}
+\newcommand{\choicestwo}[4]{\par\smallskip
+  \renewcommand{\arraystretch}{1.9}\begin{tabular}{@{}P{0.46\linewidth}P{0.46\linewidth}@{}}
+  ก.\ \ #1 & ข.\ \ #2\\[10pt] ค.\ \ #3 & ง.\ \ #4
+  \end{tabular}}
+\newcommand{\choicesone}[4]{\par\smallskip
+  \begin{tabular}{@{}l@{\ \ }P{0.88\linewidth}@{}}
+  ก. & #1\\ ข. & #2\\ ค. & #3\\ ง. & #4
+  \end{tabular}}
+
+% ---------- ตอนที่ 2: อัตนัย ----------
+\newcounter{w}
+\newenvironment{wq}[1]{\stepcounter{w}\par\medskip
+  \begin{tcolorbox}[enhanced,colback=white,colframe=ink!25,boxrule=0.8pt,arc=3pt,
+    left=10pt,right=10pt,top=6pt,bottom=6pt]
+  {\bfseries\color{acc}ข้อ \thew.}\hfill{\small\color{gray1}(#1 คะแนน)}\par}
+  {\end{tcolorbox}}
+\newlist{parts}{enumerate}{1}
+\makeatletter
+\newcommand{\thaialph}[1]{\expandafter\@thaialph\csname c@#1\endcsname}
+\newcommand{\@thaialph}[1]{\ifcase#1\or ก\or ข\or ค\or ง\or จ\fi}
+\AddEnumerateCounter{\thaialph}{\@thaialph}{ข}
+\makeatother
+\setlist[parts]{label=(\textbf{\thaialph*}),leftmargin=2.2em}
+
+% ---------- เฉลย ----------
+\newtcolorbox{sol}[2]{enhanced,breakable,colback=white,colframe=ink!30,boxrule=0.8pt,arc=3pt,
+  left=12pt,right=12pt,top=8pt,bottom=8pt,
+  title={\bfseries #1 \hfill {\color{green}#2}},colbacktitle=ink!8,coltitle=ink,fonttitle=\large}
+\newcommand{\topic}[1]{{\color{blue}\small หัวข้อ: #1}\par}
+\newcommand{\step}[2]{\par\textbf{\color{acc}ขั้นที่ #1}\quad #2\par}
+\newcommand{\pt}[1]{\par\medskip{\bfseries\color{acc}(#1)}\par}
+\newcommand{\ans}[1]{\par\smallskip\begin{tcolorbox}[colback=greensoft,colframe=green,boxrule=0pt,leftrule=4pt,arc=2pt,left=8pt,top=3pt,bottom=3pt]\textbf{\color{green}ตอบ}\quad #1\end{tcolorbox}}
+\newcommand{\why}[1]{\par\smallskip\begin{tcolorbox}[colback=warnsoft,colframe=warn,boxrule=0pt,leftrule=4pt,arc=2pt,left=8pt,top=3pt,bottom=3pt]\textbf{\color{warn}ตัวเลือกอื่นผิดเพราะ}\par #1\end{tcolorbox}}
+\newcommand{\trap}[1]{\par\smallskip\begin{tcolorbox}[colback=warnsoft,colframe=warn,boxrule=0pt,leftrule=4pt,arc=2pt,left=8pt,top=3pt,bottom=3pt]\textbf{\color{warn}จุดที่มักพลาด}\quad #1\end{tcolorbox}}
+\newcommand{\hand}[1]{\par\smallskip\begin{tcolorbox}[colback=bluesoft,colframe=blue,boxrule=0pt,leftrule=4pt,arc=2pt,left=8pt,top=3pt,bottom=3pt]\textbf{\color{blue}คิดมือให้เร็ว}\quad #1\end{tcolorbox}}
+
+\begin{document}
+
+%======================== หัวกระดาษ ========================
+\thispagestyle{empty}
+\begin{tcolorbox}[colback=acc,colupper=white,boxrule=0pt,arc=4pt,left=16pt,right=16pt,top=12pt,bottom=12pt]
+{\large ข้อสอบชุดที่ 2 (ระดับยาก) \ วิชาคณิตศาสตร์}\par\smallskip
+{\fontsize{22}{28}\selectfont\bfseries ตัวแปรสุ่มและ\\การแจกแจงความน่าจะเป็น\par}
+\smallskip
+{\large ปรนัย 10 ข้อ (10 คะแนน) \ + \ อัตนัย 10 ข้อ (50 คะแนน) \quad เวลา 2 ชั่วโมง}
+\end{tcolorbox}
+
+\medskip
+\begin{tabular}{@{}l@{\ \ }p{6cm}@{\quad}l@{\ \ }p{1.6cm}@{\quad}l@{\ \ }p{1.6cm}@{}}
+ชื่อ--สกุล & \hrulefill & เลขที่ & \hrulefill & คะแนน & \hrulefill\ /60
+\end{tabular}
+
+\begin{tcolorbox}[colback=bluesoft,colframe=blue,boxrule=0pt,leftrule=4pt,arc=2pt,left=10pt,top=5pt,bottom=5pt]
+\textbf{\color{blue}คำชี้แจง}
+\begin{itemize}[leftmargin=1.2em,topsep=0pt]
+\item \textbf{ไม่ใช้เครื่องคิดเลข} \ ตัวเลขทุกข้อคิดมือได้
+\item ตอบเป็นเศษส่วนอย่างต่ำ หรือ\textbf{ตอบในรูปสูตร}ได้ เช่น $\nCr{10}{2}\left(\tfrac15\right)^2\left(\tfrac45\right)^8$
+\item ตอนที่ 1 เลือกคำตอบที่ถูกที่สุดข้อเดียว \ ตอนที่ 2 แสดงวิธีทำ คะแนนให้ตามขั้นตอน
+\item ข้อสอบเรียงตามหัวข้อในชีทสรุป \ เฉลยอยู่ท้ายเล่ม
+\end{itemize}
+\end{tcolorbox}
+
+{\Large\bfseries ตอนที่ 1 \ ปรนัย 10 ข้อ}\hfill{\color{gray1}ข้อละ 1 คะแนน}
+
+%======================== ปรนัย 1 ========================
+\qbox{พิจารณาข้อความต่อไปนี้\\
+(1) ปริมาณน้ำฝนที่ตกในหนึ่งวัน เป็นตัวแปรสุ่มต่อเนื่อง\\
+(2) จำนวนครั้งที่ต้องโยนเหรียญจนกว่าจะขึ้นหัว มีค่าที่เป็นไปได้จำกัด\\
+(3) ผลบวกแต้มจากการทอดลูกเต๋า 2 ลูก เป็นตัวแปรสุ่มไม่ต่อเนื่อง\\
+ข้อใดถูกต้อง}
+\choicestwo{(1) เท่านั้น}{(1) และ (3) เท่านั้น}{(2) และ (3) เท่านั้น}{ถูกทั้ง 3 ข้อ}
+\qend
+
+%======================== ปรนัย 2 ========================
+\qbox{ทอดลูกเต๋า 2 ลูกพร้อมกัน ให้ $X$ คือ\textbf{ผลคูณ}ของแต้มบนลูกเต๋าทั้งสอง\\
+เซตของค่าที่เป็นไปได้ของ $X$ มีสมาชิกกี่ตัว}
+\choicestwo{36}{21}{18}{12}
+\qend
+
+%======================== ปรนัย 3 ========================
+\qbox{กล่องมีลูกบอลสีแดง 4 ลูก และสีขาว 3 ลูก สุ่มหยิบ 3 ลูกพร้อมกัน\\
+ให้ $X$ คือจำนวนลูกแดงที่ได้ \ $P(X\ge2)$ เท่ากับข้อใด}
+\choicestwo{$\dfrac{22}{35}$}{$\dfrac{18}{35}$}{$\dfrac{4}{35}$}{$\dfrac{13}{35}$}
+\qend
+
+%======================== ปรนัย 4 ========================
+\qbox{เกมโยนเหรียญ 3 เหรียญ ค่าเล่น 20 บาท \ ถ้าขึ้นหัวทั้ง 3 เหรียญ ได้รับเงิน $k$ บาท\\
+ถ้าขึ้นหัว 2 เหรียญ ได้รับเงิน 20 บาท \ กรณีอื่นไม่ได้รับเงิน \ เกมนี้ยุติธรรมเมื่อ $k$ เท่ากับข้อใด}
+\choicestwo{60}{80}{100}{120}
+\qend
+
+%======================== ปรนัย 5 ========================
+\qbox{ตัวแปรสุ่ม $X$ มีการแจกแจงความน่าจะเป็น $P(X=x)=\dfrac{x}{10}$ \ สำหรับ $x=1,2,3,4$\\
+ความแปรปรวน $\sigma_x^2$ เท่ากับข้อใด}
+\choicestwo{1}{3}{10}{9}
+\qend
+
+%======================== ปรนัย 6 ========================
+\qbox{ทอดลูกเต๋าที่เที่ยงตรง 2 ลูก ตัวแปรสุ่มในข้อใด\textbf{มีการแจกแจงเอกรูป}}
+\choicesone
+{แต้มที่มากกว่าของลูกเต๋าทั้งสอง}
+{ผลบวกแต้มของลูกเต๋าทั้งสอง}
+{จำนวนลูกเต๋าที่ขึ้นแต้มคู่}
+{เศษที่ได้จากการนำผลบวกแต้มไปหารด้วย 6}
+\qend
+
+%======================== ปรนัย 7 ========================
+\qbox{$X$ มีการแจกแจงเอกรูปบน $\{1,2,3,\dots,n\}$ และ $P(X\le4)=\dfrac15$ \ ค่าคาดหมายของ $X$ คือข้อใด}
+\choicestwo{10}{10.5}{20}{21}
+\qend
+
+%======================== ปรนัย 8 ========================
+\qbox{กำหนด $X\sim B\!\left(n,\tfrac12\right)$ และ $P(X=2)=P(X=6)$ \ $P(X=4)$ เท่ากับข้อใด}
+\choicestwo{$\dfrac{35}{128}$}{$\dfrac{35}{256}$}{$\dfrac{7}{32}$}{$\dfrac{1}{4}$}
+\qend
+
+%======================== ปรนัย 9 ========================
+\qbox{นักกีฬายิงเข้าเป้าด้วยความน่าจะเป็น $\frac23$ ทุกครั้งอย่างอิสระ ถ้ายิง 4 ครั้ง\\
+ความน่าจะเป็นที่จะยิงเข้าเป้า\textbf{อย่างน้อย 3 ครั้ง} เท่ากับข้อใด}
+\choicestwo{$\dfrac{32}{81}$}{$\dfrac{8}{27}$}{$\dfrac{11}{27}$}{$\dfrac{16}{27}$}
+\qend
+
+%======================== ปรนัย 10 ========================
+\qbox{$X$ มีการแจกแจงทวินาม โดย $\mu=6$ และ $\sigma=2$ \ $P(X=1)$ เท่ากับข้อใด}
+\choicestwo{$18\left(\frac23\right)^{17}$}{$\frac13\left(\frac23\right)^{17}$}{$6\left(\frac23\right)^{17}$}{$6\left(\frac13\right)^{17}$}
+\qend
+
+%======================== อัตนัย ========================
+\newpage
+\renewcommand{\sheetpart}{ตอนที่ 2 อัตนัย}
+{\Large\bfseries ตอนที่ 2 \ อัตนัย 10 ข้อ}\hfill{\color{gray1}ข้อละ 5 คะแนน}
+
+\begin{wq}{5}
+กล่องมีสลากหมายเลข 1, 2, 3, 4, 5 อย่างละ 1 ใบ สุ่มหยิบ 2 ใบพร้อมกัน\\
+ให้ $X$ คือผลต่างของหมายเลขทั้งสอง (มากลบน้อย)
+\begin{parts}
+\item $X$ เป็นตัวแปรสุ่มชนิดใด และมีค่าที่เป็นไปได้อะไรบ้าง
+\item หาการแจกแจงความน่าจะเป็นของ $X$
+\item หา $\mu_x$ และ $\sigma_x^2$
+\end{parts}
+\end{wq}
+
+\begin{wq}{5}
+ตัวแปรสุ่ม $X$ มีการแจกแจงความน่าจะเป็น $P(X=x)=c\,(x^2+1)$ \ สำหรับ $x=0,1,2,3$
+\begin{parts}
+\item หาค่าคงตัว $c$
+\item หา $P(X\ge2)$
+\item หา $\mu_x$ และ $\sigma_x^2$
+\end{parts}
+\end{wq}
+
+\begin{wq}{5}
+เกมทอดลูกเต๋า 2 ลูก ค่าเล่น 30 บาท \ ได้ผลบวก 12 รับ 360 บาท \ ได้ผลบวก 7 รับ 60 บาท\\
+ได้แต้มเหมือนกันทั้งสองลูกแต่ไม่ใช่ (6, 6) รับ 36 บาท \ กรณีอื่นไม่ได้รับเงิน
+\begin{parts}
+\item หาค่าคาดหมายของเงินสุทธิต่อการเล่นหนึ่งครั้ง ผู้เล่นได้เปรียบหรือเสียเปรียบ
+\item ค่าเล่นควรเป็นเท่าใด เกมจึงยุติธรรม
+\item ถ้าค่าเล่นยังเป็น 30 บาท ต้องเปลี่ยนรางวัลผลบวก 12 เป็นเท่าใด เกมจึงยุติธรรม
+\end{parts}
+\end{wq}
+
+\begin{wq}{5}
+$X$ มีการแจกแจงเอกรูปบน $\{2, 4, 6, \dots, 2n\}$ และ $\mu_x=11$
+\begin{parts}
+\item หาค่า $n$
+\item หา $P(X>\mu_x)$
+\item หา $\sigma_x^2$ \ (ใช้ $1^2+2^2+\dots+m^2=\dfrac{m(m+1)(2m+1)}{6}$)
+\end{parts}
+\end{wq}
+
+\begin{wq}{5}
+\begin{parts}
+\item หาจำนวนเต็มบวก $n$ ที่ทำให้ $\nCr{n}{2}=45$
+\item ให้ $X\sim B\!\left(n,\tfrac15\right)$ โดย $n$ จากข้อ (ก) \ เขียน $P(X=2)$ ในรูปสูตร
+\item หา $\dfrac{P(X=3)}{P(X=2)}$ เป็นเศษส่วนอย่างต่ำ (ไม่ต้องหาค่าแต่ละตัว)
+\end{parts}
+\end{wq}
+
+\begin{wq}{5}
+ครอบครัวหนึ่งมีลูก 4 คน ลูกแต่ละคนมีโอกาสมีลักษณะทางพันธุกรรม A เท่ากับ $\frac14$ อย่างอิสระ\\
+ให้ $X$ คือจำนวนลูกที่มีลักษณะ A
+\begin{parts}
+\item หาความน่าจะเป็นที่ไม่มีลูกคนใดมีลักษณะ A
+\item หาความน่าจะเป็นที่มีลูกอย่างน้อย 2 คนมีลักษณะ A
+\item หา $\mu_x$ และ $\sigma_x^2$
+\end{parts}
+\end{wq}
+
+\begin{wq}{5}
+$X\sim B(4,\,p)$ และ $P(X=0)=\dfrac1{81}$
+\begin{parts}
+\item หาค่า $p$
+\item หา $P(X=2)$
+\item หา $\mu_x$ และ $\sigma_x^2$
+\end{parts}
+\end{wq}
+
+\begin{wq}{5}
+ข้อสอบ 20 ข้อ ข้อละ 5 ตัวเลือก ตอบถูกได้ 1 คะแนน ตอบผิดถูกหัก $\frac14$ คะแนน\\
+นักเรียนคนหนึ่งเดาทุกข้อ ให้ $X$ คือจำนวนข้อที่ถูก และ $S$ คือคะแนนรวม
+\begin{parts}
+\item เขียน $S$ ในรูปของ $X$
+\item หาค่าคาดหมายของ $S$ และอธิบายความหมาย
+\item หาส่วนเบี่ยงเบนมาตรฐานของ $S$
+\item ความน่าจะเป็นที่ได้เต็ม 20 คะแนน (ตอบในรูปสูตร)
+\end{parts}
+\end{wq}
+
+\begin{wq}{5}
+กล่องมีลูกบอลสีแดง 3 ลูก และสีขาว 2 ลูก หยิบลูกบอล 2 ลูก ให้ $X$ คือจำนวนลูกแดงที่ได้
+\begin{parts}
+\item ถ้าหยิบทีละลูก\textbf{แบบใส่คืน} \ หาการแจกแจงของ $X$, \ $\mu_x$ และ $\sigma_x^2$
+\item ถ้าหยิบ 2 ลูก\textbf{พร้อมกัน} \ หาการแจกแจงของ $X$, \ $\mu_x$ และ $\sigma_x^2$
+\item ข้อใดเป็นการแจกแจงทวินาม เพราะอะไร \ และเปรียบเทียบผลที่ได้ในข้อ (ก) กับ (ข)
+\end{parts}
+\end{wq}
+
+\begin{wq}{5}
+โรงงานตรวจสินค้าแต่ละล็อต โดยสุ่มสินค้า 5 ชิ้น สินค้าแต่ละชิ้นชำรุดด้วยความน่าจะเป็น 0.1\\
+ล็อตจะ\textbf{ผ่าน}เมื่อพบสินค้าชำรุด\textbf{ไม่เกิน 1 ชิ้น}
+\begin{parts}
+\item แสดงว่า $P(\text{ผ่าน})=1.4\,(0.9)^4$
+\item หาค่า $P(\text{ผ่าน})$ เป็นทศนิยม (ให้ $0.9^2=0.81$)
+\item ถ้าตรวจ 10 ล็อตอย่างอิสระ ให้ $Y$ คือจำนวนล็อตที่ผ่าน \ หา $\mu_Y$ และ $P(\text{ผ่านทั้ง 10 ล็อต})$ ในรูปสูตร
+\end{parts}
+\end{wq}
+
+%======================== กระดาษคำตอบ ========================
+\newpage
+\renewcommand{\sheetpart}{กระดาษคำตอบ}
+{\huge\bfseries กระดาษคำตอบ ตอนที่ 1}\par
+{\color{acc}\rule{\linewidth}{1.5pt}}
+
+ชื่อ--สกุล \hrulefill \quad เลขที่ \underline{\hspace{2cm}}
+
+\medskip
+กาเครื่องหมาย $\times$ ลงในวงกลมของตัวเลือกที่เลือก \ (ตอนที่ 2 เขียนตอบในกระดาษเปล่า)
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=1.05cm,font=\large]
+\foreach \c/\t in {1/ก,2/ข,3/ค,4/ง} \node[font=\large\bfseries] at (\c,0.9) {\t};
+\foreach \i in {1,...,10}{
+  \node[anchor=east] at (0.3,-\i+1) {ข้อ \i};
+  \foreach \c in {1,...,4} \draw[ink!60,thick] (\c,-\i+1) circle (0.28);}
+\end{tikzpicture}
+\end{center}
+
+%======================== เฉลย ========================
+\newpage
+\renewcommand{\sheetpart}{เฉลย}
+{\huge\bfseries เฉลยและวิธีทำ}\par
+{\color{acc}\rule{\linewidth}{1.5pt}}
+
+\textbf{ตอนที่ 1}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}\hline
+\textbf{ข้อ} & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\\hline
+\textbf{ตอบ} & \textbf{\color{green}ข} & \textbf{\color{green}ค} & \textbf{\color{green}ก} & \textbf{\color{green}ค} & \textbf{\color{green}ก} & \textbf{\color{green}ง} & \textbf{\color{green}ข} & \textbf{\color{green}ก} & \textbf{\color{green}ง} & \textbf{\color{green}ค}\\\hline
+\end{tabular}
+\end{center}
+
+\textbf{ตอนที่ 2} \ คำตอบย่อ
+\begin{center}
+\begin{tabular}{@{}cP{12cm}@{}}
+\toprule
+1 & $\{1,2,3,4\}$; \ $P=\frac4{10},\frac3{10},\frac2{10},\frac1{10}$; \ $\mu=2$, $\sigma^2=1$\\
+2 & $c=\frac1{18}$; \ $P(X\ge2)=\frac{15}{18}=\frac56$; \ $\mu=\frac73$, $\sigma^2=\frac79$\\
+3 & เสียเปรียบ 5 บาท; \ ค่าเล่นยุติธรรม 25 บาท; \ รางวัลผลบวก 12 ต้องเป็น 540 บาท\\
+4 & $n=10$; \ $P(X>11)=\frac12$; \ $\sigma^2=33$\\
+5 & $n=10$; \ $\nCr{10}{2}\left(\frac15\right)^2\left(\frac45\right)^8$; \ อัตราส่วน $\frac23$\\
+6 & $\frac{81}{256}$; \ $\frac{67}{256}$; \ $\mu=1$, $\sigma^2=\frac34$\\
+7 & $p=\frac23$; \ $P(X=2)=\frac8{27}$; \ $\mu=\frac83$, $\sigma^2=\frac89$\\
+8 & $S=\frac{5X-20}{4}$; \ $E(S)=0$; \ $\sigma_S=\sqrt5$; \ $\left(\frac15\right)^{20}$\\
+9 & ใส่คืน: $\frac4{25},\frac{12}{25},\frac9{25}$, $\mu=\frac65$, $\sigma^2=\frac{12}{25}$; \ พร้อมกัน: $\frac1{10},\frac6{10},\frac3{10}$, $\mu=\frac65$, $\sigma^2=\frac9{25}$\\
+10 & $0.91854$; \ $\mu_Y=9.1854$; \ $\left[1.4(0.9)^4\right]^{10}$\\\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+{\Large\bfseries เฉลยตอนที่ 1 \ ปรนัย}
+
+%---------- ป1 ----------
+\begin{sol}{ข้อ 1}{ตอบ ข}
+\topic{ชนิดของตัวแปรสุ่ม และค่าที่เป็นไปได้}
+\step{1}{(1) ปริมาณน้ำฝนต้อง\textbf{วัด} เป็นทศนิยมได้ทุกค่า \;$\Rightarrow$\; ต่อเนื่อง \ \textbf{ถูก}}
+\step{2}{(2) อาจต้องโยน 1, 2, 3, \dots\ ครั้งไปเรื่อย ๆ ไม่มีค่าสูงสุด \;$\Rightarrow$\; ค่าที่เป็นไปได้\textbf{ไม่จำกัด} \ \textbf{ผิด}}
+\step{3}{(3) ผลบวกเป็น $2,3,\dots,12$ นับได้ทีละค่า \;$\Rightarrow$\; ไม่ต่อเนื่อง \ \textbf{ถูก}}
+\why{ข้อ (2) เป็นกับดัก: ค่าที่เป็นไปได้ไม่จำกัด แต่ยังเป็นตัวแปรสุ่มไม่ต่อเนื่อง เพราะนับเรียงทีละค่าได้}
+\end{sol}
+
+%---------- ป2 ----------
+\begin{sol}{ข้อ 2}{ตอบ ค}
+\topic{ค่าที่เป็นไปได้ของ $X$}
+\step{1}{เขียนตารางผลคูณ $6\times6$ แล้วเก็บเฉพาะค่าที่ไม่ซ้ำ}
+\[
+\{1,2,3,4,5,6,8,9,10,12,15,16,18,20,24,25,30,36\}
+\]
+\step{2}{นับได้ \textbf{18} ค่า}
+\hand{เขียนแค่ครึ่งบนของตาราง (แต้มแรก $\le$ แต้มที่สอง) เพราะ $a\times b=b\times a$}
+\why{ก 36 คือจำนวนผลลัพธ์ทั้งหมด ไม่ใช่จำนวนค่า \quad ข 21 คือจำนวนคู่แบบไม่สนลำดับ แต่ยังมีผลคูณซ้ำ เช่น $1\times4=2\times2$, \ $1\times6=2\times3$, \ $2\times6=3\times4$ \quad ง ลืมค่าเกิน 12}
+\end{sol}
+
+%---------- ป3 ----------
+\begin{sol}{ข้อ 3}{ตอบ ก}
+\topic{ความน่าจะเป็น $P(X=x)$ ด้วยการจัดหมู่}
+\step{1}{ทั้งหมด $\nCr73=35$ วิธี}
+\step{2}{$X=2$: $\nCr42\nCr31=6\times3=18$ \qquad $X=3$: $\nCr43=4$}
+\step{3}{$P(X\ge2)=\dfrac{18+4}{35}=\dfrac{22}{35}$}
+\why{ข $\frac{18}{35}$ ลืมกรณี $X=3$ \quad ค $\frac4{35}$ คิดแค่ $X=3$ \quad ง $\frac{13}{35}$ คือ $P(X\le1)$}
+\end{sol}
+
+%---------- ป4 ----------
+\begin{sol}{ข้อ 4}{ตอบ ค}
+\topic{ค่าคาดหมาย: เกมยุติธรรม}
+\step{1}{โยน 3 เหรียญ มี 8 แบบ \quad หัว 3: 1 แบบ $\left(\frac18\right)$ \quad หัว 2: $\nCr32=3$ แบบ $\left(\frac38\right)$}
+\step{2}{ยุติธรรมเมื่อเงินรางวัลเฉลี่ย $=$ ค่าเล่น}
+\[
+k\left(\tfrac18\right)+20\left(\tfrac38\right)=20
+\;\Rightarrow\;\frac{k+60}{8}=20
+\;\Rightarrow\;k=100
+\]
+\why{ก 60 ลืมว่าหัว 2 เหรียญมี 3 แบบ (คิดเป็น $\frac18$) จะได้ $k=140$ ไม่ตรงตัวเลือก \ ส่วน 80 และ 120 ทำให้ค่าเฉลี่ยเป็น 17.5 และ 22.5 ไม่เท่ากับ 20}
+\end{sol}
+
+%---------- ป5 ----------
+\begin{sol}{ข้อ 5}{ตอบ ก}
+\topic{$\mu$ และ $\sigma$}
+\step{1}{$P=\frac1{10},\frac2{10},\frac3{10},\frac4{10}$ \ (รวม $=1$)}
+\step{2}{$\mu=\dfrac{1(1)+2(2)+3(3)+4(4)}{10}=\dfrac{30}{10}=3$}
+\step{3}{$\sum x^2P=\dfrac{1(1)+4(2)+9(3)+16(4)}{10}=\dfrac{100}{10}=10$}
+\step{4}{$\sigma^2=10-3^2=1$}
+\why{ข 3 คือ $\mu$ \quad ค 10 คือ $\sum x^2P$ ยังไม่ลบ $\mu^2$ \quad ง 9 คือ $\mu^2$}
+\end{sol}
+
+%---------- ป6 ----------
+\begin{sol}{ข้อ 6}{ตอบ ง}
+\topic{การแจกแจงเอกรูป: เป็นหรือไม่เป็น}
+\step{1}{ผลบวกเป็น $2$ ถึง $12$ \ หารด้วย 6 ได้เศษ $0,1,\dots,5$}
+\step{2}{นับแต่ละเศษ เช่น เศษ 1 มาจากผลบวก 7 (6 แบบ) \ เศษ 0 มาจากผลบวก 6 (5 แบบ) กับ 12 (1 แบบ) \ $=6$ แบบ}
+\step{3}{ทุกเศษเกิดได้ 6 แบบเท่ากัน \;$\Rightarrow$\; $P=\frac6{36}=\frac16$ ทุกค่า \;$\Rightarrow$\; \textbf{เอกรูป}}
+\hand{ลูกแรกออกอะไรก็ได้ ลูกที่สองมี 6 หน้า ซึ่งให้เศษต่างกันครบทั้ง 6 ค่าพอดี เศษแต่ละค่าจึงมีโอกาส $\frac16$}
+\why{ก แต้มมากสุด: $\frac1{36},\frac3{36},\dots,\frac{11}{36}$ \quad ข ผลบวก 7 เกิดบ่อยสุด \quad ค จำนวนลูกที่ได้แต้มคู่ $=0,1,2$ มีโอกาส $\frac14,\frac12,\frac14$}
+\end{sol}
+
+%---------- ป7 ----------
+\begin{sol}{ข้อ 7}{ตอบ ข}
+\topic{ค่าคาดหมายของการแจกแจงเอกรูป}
+\step{1}{$P(X\le4)=\dfrac4n=\dfrac15$ \;$\Rightarrow$\; $n=20$}
+\step{2}{$\mu=\dfrac{1+20}{2}=10.5$}
+\why{ก ใช้ $\frac{n}{2}$ แทน $\frac{1+n}{2}$ \quad ค 20 คือ $n$ \quad ง 21 คือ $1+n$ ยังไม่หาร 2}
+\end{sol}
+
+%---------- ป8 ----------
+\begin{sol}{ข้อ 8}{ตอบ ก}
+\topic{$\nCr nr$ และสูตรทวินาม}
+\step{1}{เมื่อ $p=\frac12$: \ $P(X=r)=\nCr nr\left(\tfrac12\right)^n$ \ ดังนั้น $P(X=2)=P(X=6)$ \;$\Leftrightarrow$\; $\nCr n2=\nCr n6$}
+\step{2}{$\nCr nr=\nCr n{n-r}$ \;$\Rightarrow$\; $2+6=n$ \;$\Rightarrow$\; $n=8$}
+\step{3}{$P(X=4)=\nCr84\left(\tfrac12\right)^8=\dfrac{70}{256}=\dfrac{35}{128}$}
+\hand{$\nCr84=\dfrac{8\cdot7\cdot6\cdot5}{4\cdot3\cdot2\cdot1}=70$}
+\why{ข ตัดทอนผิดเป็น $\frac{35}{256}$ \quad ค $\frac7{32}=\frac{56}{256}$ คือ $P(X=3)$ \quad ง เดาว่าโอกาสเท่ากันทุกค่า}
+\end{sol}
+
+%---------- ป9 ----------
+\begin{sol}{ข้อ 9}{ตอบ ง}
+\topic{โจทย์ทวินาม (``อย่างน้อย'')}
+\step{1}{$X\sim B\!\left(4,\tfrac23\right)$ \ ``อย่างน้อย 3'' คือ $X=3$ หรือ $X=4$}
+\[
+P(X=3)=\nCr43\left(\tfrac23\right)^3\left(\tfrac13\right)=4\cdot\frac{8}{27}\cdot\frac13=\frac{32}{81},
+\qquad
+P(X=4)=\left(\tfrac23\right)^4=\frac{16}{81}
+\]
+\step{2}{รวม $=\dfrac{48}{81}=\dfrac{16}{27}$}
+\why{ก คิดแค่ $X=3$ \quad ข $\frac8{27}=\frac{24}{81}$ ลืมคูณ $\nCr43$ แล้วบวก $X=4$ ($\frac{8}{81}+\frac{16}{81}$) \quad ค $\frac{11}{27}=\frac{33}{81}$ คือ $P(X\le2)$ ซึ่งเป็นส่วนเติมเต็ม}
+\end{sol}
+
+%---------- ป10 ----------
+\begin{sol}{ข้อ 10}{ตอบ ค}
+\topic{$\mu$, $\sigma$ ของทวินาม และสูตรทวินาม}
+\step{1}{$np=6$, \ $np(1-p)=\sigma^2=4$ \;$\Rightarrow$\; $1-p=\frac46=\frac23$, \ $p=\frac13$, \ $n=\frac{6}{1/3}=18$}
+\step{2}{$P(X=1)=\nCr{18}1\left(\tfrac13\right)\left(\tfrac23\right)^{17}=18\cdot\tfrac13\left(\tfrac23\right)^{17}=6\left(\tfrac23\right)^{17}$}
+\why{ก ลืมคูณ $\frac13$ \quad ข ลืม $\nCr{18}1=18$ \quad ง สลับ $p$ กับ $1-p$ \\
+ระวัง: โจทย์ให้ $\sigma=2$ ต้องยกกำลังสองเป็น $\sigma^2=4$ ก่อน}
+\end{sol}
+
+%======================== เฉลยอัตนัย ========================
+\newpage
+\renewcommand{\sheetpart}{เฉลย}
+{\Large\bfseries เฉลยตอนที่ 2 \ อัตนัย}
+
+%---------- อ1 ----------
+\begin{sol}{ข้อ 1}{$\mu=2,\ \sigma^2=1$}
+\topic{ชนิด, ค่าที่เป็นไปได้, $P(X=x)$, $\mu$ และ $\sigma$}
+\pt{ก}
+$X$ ได้จากการนับ จึงเป็น\textbf{ตัวแปรสุ่มไม่ต่อเนื่อง} \ ค่าที่เป็นไปได้ $\{1,2,3,4\}$
+\pt{ข}
+หยิบ 2 ใบจาก 5 ใบ: $\nCr52=10$ คู่ \ แจกแจงตามผลต่าง
+\begin{center}
+\begin{tabular}{clc}\toprule
+$x$ & คู่ที่ได้ & $P(X=x)$\\\midrule
+1 & (1,2) (2,3) (3,4) (4,5) & $\frac4{10}$\\
+2 & (1,3) (2,4) (3,5) & $\frac3{10}$\\
+3 & (1,4) (2,5) & $\frac2{10}$\\
+4 & (1,5) & $\frac1{10}$\\\bottomrule
+\end{tabular}
+\end{center}
+\pt{ค}
+\[
+\mu=\frac{1(4)+2(3)+3(2)+4(1)}{10}=\frac{20}{10}=2
+\]
+\[
+\textstyle\sum x^2P=\frac{1(4)+4(3)+9(2)+16(1)}{10}=\frac{50}{10}=5
+\]
+\[
+\sigma^2=5-2^2=1
+\]
+\ans{$\{1,2,3,4\}$, \ $P=\frac4{10},\frac3{10},\frac2{10},\frac1{10}$, \ $\mu=2$, \ $\sigma^2=1$}
+\trap{นับคู่แบบมีลำดับ (ได้ 20 คู่) แต่ตัวส่วนใช้ 10 \ ต้องเลือกให้ตรงกันทั้งเศษและส่วน}
+\end{sol}
+
+%---------- อ2 ----------
+\begin{sol}{ข้อ 2}{$c=\frac1{18},\ \mu=\frac73,\ \sigma^2=\frac79$}
+\topic{ความน่าจะเป็น, $\mu$ และ $\sigma$}
+\pt{ก}
+$c\big[(0+1)+(1+1)+(4+1)+(9+1)\big]=c(1+2+5+10)=18c=1$ \;$\Rightarrow$\; $c=\dfrac1{18}$
+\pt{ข}
+$P(X\ge2)=\dfrac{5+10}{18}=\dfrac{15}{18}=\dfrac56$
+\pt{ค}
+\begin{center}
+\begin{tabular}{cccc}\toprule
+$x$ & $18P$ & $x\cdot18P$ & $x^2\cdot18P$\\\midrule
+0 & 1 & 0 & 0\\
+1 & 2 & 2 & 2\\
+2 & 5 & 10 & 20\\
+3 & 10 & 30 & 90\\\midrule
+รวม & 18 & 42 & 112\\\bottomrule
+\end{tabular}
+\end{center}
+\[
+\mu=\frac{42}{18}=\frac73,\qquad
+\sigma^2=\frac{112}{18}-\left(\frac73\right)^2=\frac{56}{9}-\frac{49}{9}=\frac79
+\]
+\hand{คูณ $P$ ด้วย 18 ก่อนทำตาราง จะได้จำนวนเต็มทั้งหมด แล้วค่อยหาร 18 ตอนท้าย}
+\ans{$c=\frac1{18}$, \ $P(X\ge2)=\frac56$, \ $\mu=\frac73$, \ $\sigma^2=\frac79$}
+\end{sol}
+
+%---------- อ3 ----------
+\begin{sol}{ข้อ 3}{เสียเปรียบ 5 บาท}
+\topic{ค่าคาดหมาย: ได้เปรียบ / เสียเปรียบ}
+\pt{ก}
+ผลลัพธ์ทั้งหมด 36 แบบ
+\begin{center}
+\begin{tabular}{lccc}\toprule
+กรณี & จำนวนแบบ & รางวัล & รางวัล $\times$ จำนวนแบบ\\\midrule
+ผลบวก 12 (6,6) & 1 & 360 & 360\\
+ผลบวก 7 & 6 & 60 & 360\\
+แต้มเหมือนกัน (1,1)–(5,5) & 5 & 36 & 180\\\midrule
+รวม & & & 900\\\bottomrule
+\end{tabular}
+\end{center}
+รางวัลเฉลี่ย $=\dfrac{900}{36}=25$ บาท \quad เงินสุทธิเฉลี่ย $=25-30=-5$ บาท \;$\Rightarrow$\; \textbf{เสียเปรียบ}
+\pt{ข}
+ยุติธรรมเมื่อค่าเล่น $=$ รางวัลเฉลี่ย $=25$ บาท
+\pt{ค}
+ให้รางวัลผลบวก 12 เป็น $w$: \ $\dfrac{w+360+180}{36}=30$ \;$\Rightarrow$\; $w+540=1080$ \;$\Rightarrow$\; $w=540$ บาท
+\ans{เสียเปรียบเฉลี่ย 5 บาท, \ ค่าเล่นยุติธรรม 25 บาท, \ รางวัลผลบวก 12 ต้องเป็น 540 บาท}
+\trap{นับ (6,6) ซ้ำ 2 รอบ ทั้งในผลบวก 12 และในแต้มเหมือนกัน \ โจทย์ตัด (6,6) ออกจากกรณีแต้มเหมือนแล้ว}
+\end{sol}
+
+%---------- อ4 ----------
+\begin{sol}{ข้อ 4}{$n=10,\ \sigma^2=33$}
+\topic{การแจกแจงเอกรูป และค่าคาดหมายของเอกรูป}
+\pt{ก}
+ค่าเรียงห่างเท่ากัน: $\mu=\dfrac{2+2n}{2}=n+1=11$ \;$\Rightarrow$\; $n=10$
+\pt{ข}
+ค่าคือ $2,4,\dots,20$ (10 ค่า) \ ค่าที่มากกว่า 11 คือ $12,14,16,18,20$ \ (5 ค่า)\\
+$P(X>11)=\dfrac5{10}=\dfrac12$
+\pt{ค}
+\[
+\begin{aligned}
+\textstyle\sum x^2&=2^2+4^2+\dots+20^2=4(1^2+2^2+\dots+10^2)\\
+&=4\cdot\frac{10\cdot11\cdot21}{6}=4(385)=1540
+\end{aligned}
+\]
+\[
+\sigma^2=\frac{1540}{10}-11^2=154-121=33
+\]
+\ans{$n=10$, \ $P(X>\mu)=\frac12$, \ $\sigma^2=33$}
+\trap{ใช้สูตรผลบวกกำลังสองกับ $m=20$ โดยตรง \ ต้องดึง $2^2=4$ ออกมาก่อน แล้วใช้ $m=10$}
+\end{sol}
+
+%---------- อ5 ----------
+\begin{sol}{ข้อ 5}{$n=10$, อัตราส่วน $\frac23$}
+\topic{$\nCr nr$ และสูตรทวินาม}
+\pt{ก}
+$\nCr n2=\dfrac{n(n-1)}{2}=45$ \;$\Rightarrow$\; $n(n-1)=90=10\times9$ \;$\Rightarrow$\; $n=10$
+\pt{ข}
+\[
+P(X=2)=\nCr{10}2\left(\tfrac15\right)^2\left(\tfrac45\right)^8=45\cdot\frac{4^8}{5^{10}}
+\]
+\pt{ค}
+\[
+\frac{P(X=3)}{P(X=2)}
+=\frac{\nCr{10}3\left(\frac15\right)^3\left(\frac45\right)^7}{\nCr{10}2\left(\frac15\right)^2\left(\frac45\right)^8}
+=\frac{120}{45}\cdot\frac{1/5}{4/5}
+=\frac83\cdot\frac14=\frac23
+\]
+\hand{ตัวที่เหมือนกันบนล่างตัดกันหมด เหลือแค่ $\frac{\nCr{10}3}{\nCr{10}2}$ คูณ $\frac{p}{1-p}$}
+\ans{$n=10$, \ $P(X=2)=\nCr{10}2\left(\frac15\right)^2\left(\frac45\right)^8$, \ อัตราส่วน $=\frac23$}
+\end{sol}
+
+%---------- อ6 ----------
+\begin{sol}{ข้อ 6}{$\frac{81}{256},\ \frac{67}{256}$}
+\topic{โจทย์ทวินาม: ``ไม่มีเลย'' และ ``อย่างน้อย''}
+$X\sim B\!\left(4,\tfrac14\right)$ \ เพราะลูก 4 คน, มีหรือไม่มีลักษณะ A, โอกาสเท่ากัน, อิสระต่อกัน
+\pt{ก}
+$P(X=0)=\left(\tfrac34\right)^4=\dfrac{81}{256}$
+\pt{ข}
+$P(X=1)=\nCr41\left(\tfrac14\right)\left(\tfrac34\right)^3=4\cdot\dfrac{27}{256}=\dfrac{108}{256}$
+\[
+P(X\ge2)=1-P(X=0)-P(X=1)=1-\frac{81+108}{256}=\frac{67}{256}
+\]
+\pt{ค}
+$\mu=4\cdot\tfrac14=1$, \qquad $\sigma^2=4\cdot\tfrac14\cdot\tfrac34=\tfrac34$
+\ans{$\frac{81}{256}$, \ $\frac{67}{256}$, \ $\mu=1$, \ $\sigma^2=\frac34$}
+\trap{``อย่างน้อย 2'' ต้องลบทั้ง $X=0$ และ $X=1$ \ ไม่ใช่ลบแค่ $X=0$}
+\end{sol}
+
+%---------- อ7 ----------
+\begin{sol}{ข้อ 7}{$p=\frac23$}
+\topic{สูตรทวินาม (คิดย้อนกลับหา $p$)}
+\pt{ก}
+$P(X=0)=(1-p)^4=\dfrac1{81}=\left(\dfrac13\right)^4$ \;$\Rightarrow$\; $1-p=\dfrac13$ \;$\Rightarrow$\; $p=\dfrac23$
+\pt{ข}
+$P(X=2)=\nCr42\left(\tfrac23\right)^2\left(\tfrac13\right)^2=6\cdot\dfrac49\cdot\dfrac19=\dfrac{24}{81}=\dfrac8{27}$
+\pt{ค}
+$\mu=4\cdot\tfrac23=\tfrac83$, \qquad $\sigma^2=4\cdot\tfrac23\cdot\tfrac13=\tfrac89$
+\ans{$p=\frac23$, \ $P(X=2)=\frac8{27}$, \ $\mu=\frac83$, \ $\sigma^2=\frac89$}
+\trap{ได้ $1-p=\frac13$ แล้วตอบ $p=\frac13$ \ ต้องลบจาก 1 อีกครั้ง}
+\end{sol}
+
+%---------- อ8 ----------
+\begin{sol}{ข้อ 8}{$E(S)=0,\ \sigma_S=\sqrt5$}
+\topic{ทวินาม, $\mu$ และ $\sigma$, ได้เปรียบ/เสียเปรียบ}
+\pt{ก}
+ถูก $X$ ข้อ ผิด $20-X$ ข้อ
+\[
+S=X-\tfrac14(20-X)=\tfrac54X-5=\frac{5X-20}{4}
+\]
+\pt{ข}
+$X\sim B\!\left(20,\tfrac15\right)$ \;$\Rightarrow$\; $\mu_x=4$ \qquad $E(S)=\tfrac54(4)-5=0$\\
+ความหมาย: ถ้าเดาทุกข้อ โดยเฉลี่ยได้ 0 คะแนน \ การหักคะแนนออกแบบมาให้การเดา\textbf{ไม่ได้เปรียบและไม่เสียเปรียบ}
+\pt{ค}
+$\sigma_x^2=20\cdot\tfrac15\cdot\tfrac45=\tfrac{16}5$ \qquad คูณด้วย $\frac54$ ทำให้ $\sigma$ คูณ $\frac54$ ส่วนการลบ 5 ไม่มีผล
+\[
+\sigma_S^2=\left(\tfrac54\right)^2\cdot\frac{16}{5}=\frac{25}{16}\cdot\frac{16}{5}=5
+\qquad\Rightarrow\qquad \sigma_S=\sqrt5
+\]
+\pt{ง}
+ได้เต็ม 20 คะแนน คือถูกทุกข้อ: \ $P(X=20)=\left(\tfrac15\right)^{20}$
+\ans{$S=\frac{5X-20}{4}$, \ $E(S)=0$, \ $\sigma_S=\sqrt5$, \ $P(\text{เต็ม})=\left(\frac15\right)^{20}$}
+\trap{คิด $\sigma_S=\frac54\sigma_x-5$ \ ค่าคงที่ที่ลบออกไม่เปลี่ยนการกระจาย}
+\end{sol}
+
+%---------- อ9 ----------
+\begin{sol}{ข้อ 9}{$\mu$ เท่ากัน แต่ $\sigma^2$ ต่างกัน}
+\topic{ทวินามหรือไม่, การจัดหมู่, $\mu$ และ $\sigma$}
+\pt{ก}
+แบบใส่คืน: แต่ละครั้งโอกาสได้แดง $\frac35$ เท่าเดิม \;$\Rightarrow$\; $X\sim B\!\left(2,\tfrac35\right)$
+\[
+P(X=0)=\left(\tfrac25\right)^2=\tfrac4{25},\quad
+P(X=1)=2\cdot\tfrac35\cdot\tfrac25=\tfrac{12}{25}
+\]
+\[
+P(X=2)=\left(\tfrac35\right)^2=\tfrac9{25}
+\]
+$\mu=2\cdot\tfrac35=\tfrac65$, \qquad $\sigma^2=2\cdot\tfrac35\cdot\tfrac25=\tfrac{12}{25}$
+\pt{ข}
+แบบพร้อมกัน: ทั้งหมด $\nCr52=10$ วิธี
+\[
+P(X=0)=\tfrac{\nCr22}{10}=\tfrac1{10},\quad
+P(X=1)=\tfrac{\nCr31\nCr21}{10}=\tfrac6{10}
+\]
+\[
+P(X=2)=\tfrac{\nCr32}{10}=\tfrac3{10}
+\]
+$\mu=\dfrac{0+6+6}{10}=\dfrac65$, \qquad
+$\sum x^2P=\dfrac{6+12}{10}=\dfrac95$\\[4pt]
+$\sigma^2=\dfrac95-\dfrac{36}{25}=\dfrac{45-36}{25}=\dfrac{9}{25}$
+\pt{ค}
+ข้อ (ก) เป็นทวินาม เพราะใส่คืน ทำให้แต่ละครั้งอิสระและโอกาสเท่าเดิม\\
+ข้อ (ข) \textbf{ไม่เป็น}ทวินาม เพราะลูกแรกที่หยิบไปเปลี่ยนโอกาสของลูกที่สอง\\
+ผลเปรียบเทียบ: $\mu$ เท่ากัน $\left(\frac65\right)$ แต่แบบไม่ใส่คืนกระจายน้อยกว่า $\left(\frac9{25}<\frac{12}{25}\right)$
+\ans{ใส่คืน: $\frac4{25},\frac{12}{25},\frac9{25}$, \ $\mu=\frac65$, $\sigma^2=\frac{12}{25}$\\ พร้อมกัน: $\frac1{10},\frac6{10},\frac3{10}$, \ $\mu=\frac65$, $\sigma^2=\frac9{25}$}
+\end{sol}
+
+%---------- อ10 ----------
+\begin{sol}{ข้อ 10}{$P(\text{ผ่าน})=0.91854$}
+\topic{โจทย์ทวินามประยุกต์ (ทวินามซ้อนทวินาม)}
+\pt{ก}
+ให้ $D$ คือจำนวนชิ้นชำรุด \ $D\sim B(5,\,0.1)$ \ ผ่านเมื่อ $D\le1$
+\[
+\begin{aligned}
+P(\text{ผ่าน})&=P(D=0)+P(D=1)=(0.9)^5+\nCr51(0.1)(0.9)^4\\
+&=(0.9)^4\big[0.9+0.5\big]=1.4\,(0.9)^4
+\end{aligned}
+\]
+\pt{ข}
+$(0.9)^4=(0.81)^2=0.6561$ \qquad $P(\text{ผ่าน})=1.4\times0.6561=0.91854$
+\pt{ค}
+แต่ละล็อตผ่านหรือไม่ผ่าน อิสระกัน โอกาสผ่านเท่ากัน \;$\Rightarrow$\; $Y\sim B(10,\,0.91854)$
+\[
+\mu_Y=10\times0.91854=9.1854\ \text{ล็อต},
+\qquad
+P(Y=10)=\big[1.4\,(0.9)^4\big]^{10}
+\]
+\hand{$0.81^2$: \ $81\times81=6561$ แล้วใส่ทศนิยม 4 ตำแหน่ง \ จากนั้น $6561\times14=91854$}
+\ans{$P(\text{ผ่าน})=1.4(0.9)^4=0.91854$, \ $\mu_Y=9.1854$\\ $P(\text{ผ่านทั้ง 10 ล็อต})=\left[1.4(0.9)^4\right]^{10}$}
+\trap{ดึง $(0.9)^4$ เป็นตัวร่วมก่อน จะคิดมือได้เร็วกว่าหา $0.9^5$ แยก}
+\end{sol}
+
+\vfill
+{\small\color{gray1}ข้อสอบชุดนี้แต่งขึ้นใหม่ตามหัวข้อกลางภาคและชีทสรุป \ คำตอบทุกข้อตรวจด้วยโปรแกรมแล้ว}
+\end{document}
