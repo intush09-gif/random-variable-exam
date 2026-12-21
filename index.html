@@ -20,7 +20,8 @@ header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);ga
 header h1{font-size:clamp(32px,5.5vw,48px);margin:12px 0 10px}
 header svg{width:100%;height:auto}
 main{padding-block:32px 48px}
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.cards{grid-template-columns:minmax(0,1fr)}}
 .card{display:block;border:1px solid var(--line);border-radius:16px;padding:22px;text-decoration:none;color:inherit;transition:border-color .15s}
 .card:hover,.card:focus-visible{border-color:var(--acc);outline:none}
@@ -68,9 +69,14 @@ footer{color:var(--mute);font-size:14px;padding-bottom:40px}
 <span class="go">อ่านชีทสรุป →</span>
 </a>
 <a class="card" href="exam.html">
-<h2>ข้อสอบออนไลน์</h2>
+<h2>ข้อสอบออนไลน์ ชุดที่ 1</h2>
 <p>เลือกตอบ 10 ข้อ จับเวลา 30 นาที กดส่งแล้วรู้คะแนนทันที พร้อมวิธีทำ และเหตุผลว่าตัวเลือกอื่นผิดเพราะอะไร</p>
 <span class="go">เริ่มทำข้อสอบ →</span>
+</a>
+<a class="card" href="exam2.html">
+<h2>ข้อสอบออนไลน์ ชุดที่ 2 (ยาก)</h2>
+<p>ปรนัย 10 ข้อ ตรวจคะแนนอัตโนมัติ + อัตนัย 10 ข้อ เขียนวิธีทำแล้วกดดูเฉลยทีละข้อ ไม่ใช้เครื่องคิดเลข จับเวลา 2 ชั่วโมง</p>
+<span class="go">เริ่มทำชุดที่ 2 →</span>
 </a>
 </div>
 
